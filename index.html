@@ -182,4 +182,100 @@
         .reflexao-texto p {
             margin: 0;
             font-family: Georgia, serif;
-            font-size:
+            font-size: 17px;
+            line-height: 1.45;
+        }
+
+        .reflexao-fonte {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 10px;
+            margin: 6px 0 0;
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+
+        .reflexao-fonte cite { font-style: normal; }
+
+        .reflexao-fonte a {
+            color: var(--muted);
+            text-underline-offset: 2px;
+        }
+
+        .reflexao-fonte a:hover { color: var(--text); }
+
+        @media (max-width: 640px) {
+            .reflexao { padding: 14px; }
+            .reflexao-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        .filtros-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .filtros-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .barra-crossfilter {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .barra-crossfilter[hidden] { display: none; }
+
+        .crossfilter-info {
+            font-size: 13px;
+            color: #a7f3d0;
+        }
+
+        .btn-crossfilter {
+            background: rgba(16, 185, 129, 0.14);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-crossfilter:hover { background: rgba(16, 185, 129, 0.25); }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        select, input[type="date"] {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input[type="date
