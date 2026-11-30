@@ -1,1 +1,1355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BI Comercial • Painel Automatizado</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-2: #273549;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --danger: #f43f5e;
+            --border: rgba(148, 163, 184, 0.16);
+        }
 
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+            color: var(--text);
+            padding: 24px 16px 48px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.4px;
+        }
+
+        .topbar-acoes {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .modo-toggle {
+            display: inline-flex;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .btn-modo {
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-modo:hover { color: var(--text); }
+
+        .btn-modo.ativo {
+            background: var(--accent);
+            color: #052e16;
+            font-weight: 700;
+        }
+
+        .status-pill {
+            font-size: 13px;
+            color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .btn-atualizar {
+            background: var(--accent);
+            color: #052e16;
+            border: none;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-atualizar:hover { background: #34d399; }
+
+        .btn-secundario {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            padding: 8px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-secundario:hover {
+            border-color: var(--accent);
+            color: #a7f3d0;
+        }
+
+        .reflexao {
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(120deg, rgba(16, 185, 129, 0.09), transparent 65%), var(--surface);
+        }
+
+        .reflexao-cabecalho {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px 16px;
+            margin-bottom: 12px;
+        }
+
+        .reflexao-cabecalho h2 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .reflexao-cabecalho time {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .reflexao-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+            gap: 12px;
+        }
+
+        .reflexao-card {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-left: 2px solid var(--accent);
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.48);
+        }
+
+        .reflexao-card--versiculo { border-left-color: #cbb887; }
+
+        .reflexao-card h3 {
+            margin: 0 0 6px;
+            color: #a7f3d0;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .reflexao-card--versiculo h3 { color: #e5d5ad; }
+
+        .reflexao-texto,
+        .reflexao-texto p {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.45;
+        }
+
+        .reflexao-fonte {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 10px;
+            margin: 6px 0 0;
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+
+        .reflexao-fonte cite { font-style: normal; }
+
+        .reflexao-fonte a {
+            color: var(--muted);
+            text-underline-offset: 2px;
+        }
+
+        .reflexao-fonte a:hover { color: var(--text); }
+
+        @media (max-width: 640px) {
+            .reflexao { padding: 14px; }
+            .reflexao-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        .filtros-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .filtros-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .barra-crossfilter {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .barra-crossfilter[hidden] { display: none; }
+
+        .crossfilter-info {
+            font-size: 13px;
+            color: #a7f3d0;
+        }
+
+        .btn-crossfilter {
+            background: rgba(16, 185, 129, 0.14);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-crossfilter:hover { background: rgba(16, 185, 129, 0.25); }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        select, input[type="date"] {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input[type="date"]:focus { border-color: var(--accent); }
+
+        .btn-limpar {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-limpar:hover { background: var(--surface-2); }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .kpi {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 18px 20px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .kpi--alerta { border-left-color: var(--danger); }
+        .kpi--saldo-positivo { border-left-color: var(--accent); }
+        .kpi--saldo-negativo { border-left-color: var(--danger); }
+
+        body.modo-executivo .kpi {
+            padding: 22px 24px;
+            border-left-width: 5px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), transparent 70%), var(--surface);
+        }
+
+        body.modo-executivo .kpi-valor { font-size: 32px; }
+
+        .kpi-titulo {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-valor {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .valor-positivo { color: #a7f3d0; }
+        .valor-negativo { color: #fda4af; }
+
+        .resumo-executivo {
+            margin-bottom: 20px;
+            border-left: 4px solid #38bdf8;
+            background: linear-gradient(120deg, rgba(56, 189, 248, 0.08), transparent 65%), var(--surface);
+        }
+
+        .resumo-executivo[hidden] { display: none; }
+
+        .resumo-executivo-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .resumo-executivo-topo h2 { margin: 0; }
+
+        .badge-executivo {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #bae6fd;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .resumo-executivo-texto {
+            margin: 0 0 14px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #e2e8f0;
+        }
+
+        .resumo-metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .metrica-mini {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .metrica-mini span {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .metrica-mini strong {
+            font-size: 16px;
+            color: #f8fafc;
+        }
+
+        .grid-graficos {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-graficos { grid-template-columns: 1fr; }
+        }
+
+        .box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .box[hidden] { display: none; }
+
+        .box-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .box-header h2 { margin: 0; }
+
+        .dica-clique {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .box h2 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .comparativo {
+            margin-bottom: 20px;
+            border-top: 2px solid var(--accent-dark);
+        }
+
+        .comparativo h2 { margin-bottom: 6px; }
+
+        .comparativo-nota {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .comparativo .tabela-wrap { margin: 14px 0 10px; }
+
+        .comparativo .tabela-wrap:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .comparativo table { font-variant-numeric: tabular-nums; }
+
+        .comparativo th,
+        .comparativo td { text-align: right; }
+
+        .comparativo th:first-child { text-align: left; }
+
+        .comparativo tbody th {
+            position: static;
+            background: transparent;
+            color: var(--text);
+        }
+
+        .comparativo-data {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .comparativo [data-tendencia="alta"] { color: #a7f3d0; }
+        .comparativo [data-tendencia="queda"] { color: #fda4af; }
+
+        .tabela-wrap {
+            overflow-x: auto;
+            max-height: 360px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: var(--surface-2);
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>CONTROLE GERAL • BI AUTOMATIZADO</h1>
+        </div>
+        <div class="topbar-acoes">
+            <div class="modo-toggle" role="group" aria-label="Modo de visualização">
+                <button type="button" class="btn-modo ativo" id="btnModoOperacional" onclick="alternarModoVisualizacao('operacional')">Visão Operacional</button>
+                <button type="button" class="btn-modo" id="btnModoExecutivo" onclick="alternarModoVisualizacao('executivo')">Visão Executiva</button>
+            </div>
+            <button type="button" class="btn-secundario" onclick="exportarCsvAtual()">Exportar CSV</button>
+            <span id="status" class="status-pill">Carregando dados...</span>
+            <button type="button" class="btn-atualizar" onclick="iniciar()">Atualizar agora</button>
+        </div>
+    </div>
+
+    <section class="reflexao" id="reflexaoDiaria" aria-labelledby="tituloReflexao" hidden>
+        <div class="reflexao-cabecalho">
+            <h2 id="tituloReflexao">Reflexão do dia</h2>
+            <time id="dataReflexao"></time>
+        </div>
+        <div class="reflexao-grid">
+            <div class="reflexao-card">
+                <h3>Frase motivacional</h3>
+                <p class="reflexao-texto" id="fraseDiaria"></p>
+            </div>
+            <div class="reflexao-card reflexao-card--versiculo">
+                <h3>Versículo do dia</h3>
+                <blockquote class="reflexao-texto"><p id="versiculoDiario"></p></blockquote>
+                <p class="reflexao-fonte">
+                    <strong><a id="referenciaDiaria" target="_blank" rel="noopener noreferrer"></a></strong>
+                    <cite>Bíblia Portuguesa Mundial</cite>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="filtros-wrapper">
+        <div class="filtros-card">
+            <div class="campo">
+                <label for="filtroAba">Aba da Planilha</label>
+                <select id="filtroAba" onchange="aoMudarAba()">
+                    <option value="todas">Todas as abas</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="dataInicio">Data Inicial</label>
+                <input type="date" id="dataInicio" onchange="atualizarPainel()">
+            </div>
+            <div class="campo">
+                <label for="dataFim">Data Final</label>
+                <input type="date" id="dataFim" onchange="atualizarPainel()">
+            </div>
+            <div class="campo">
+                <label for="filtroLider">Líder</label>
+                <select id="filtroLider" onchange="aoMudarLiderOuSetor()"><option value="todos">Todos os líderes</option></select>
+            </div>
+            <div class="campo">
+                <label for="filtroSetor">Setor</label>
+                <select id="filtroSetor" onchange="aoMudarLiderOuSetor()"><option value="todos">Todos os setores</option></select>
+            </div>
+            <div class="campo">
+                <label for="filtroTipo">Tipo de Venda</label>
+                <select id="filtroTipo" onchange="atualizarPainel()"><option value="todos">Todos os tipos</option></select>
+            </div>
+            <div class="campo">
+                <label for="filtroVendedor">Vendedor</label>
+                <select id="filtroVendedor" onchange="atualizarPainel()"><option value="todos">Todos os vendedores</option></select>
+            </div>
+            <div class="campo">
+                <button type="button" class="btn-limpar" onclick="limparFiltros()">Limpar filtros</button>
+            </div>
+        </div>
+
+        <div class="barra-crossfilter" id="barraCrossfilter" hidden>
+            <span class="crossfilter-info">Filtro ativo pelo gráfico: <strong id="textoCrossfilter"></strong></span>
+            <button type="button" class="btn-crossfilter" onclick="limparCrossFilter()">Limpar seleção do gráfico</button>
+        </div>
+    </div>
+
+    <div class="kpis">
+        <div class="kpi">
+            <div class="kpi-titulo">Quantidade / Registros</div>
+            <div class="kpi-valor" id="kpiQtd">0</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-titulo">Valor Total</div>
+            <div class="kpi-valor" id="kpiValor">R$ 0,00</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-titulo">Filiações</div>
+            <div class="kpi-valor" id="kpiFiliacoes">0</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-titulo">Refiliações</div>
+            <div class="kpi-valor" id="kpiRefiliacoes">0</div>
+        </div>
+        <div class="kpi kpi--alerta">
+            <div class="kpi-titulo">Cancelados</div>
+            <div class="kpi-valor valor-negativo" id="kpiDesfiliados">0</div>
+        </div>
+        <div class="kpi kpi--saldo-positivo" id="cardSaldo">
+            <div class="kpi-titulo">Saldo</div>
+            <div class="kpi-valor valor-positivo" id="kpiSaldo">0</div>
+        </div>
+    </div>
+
+    <section class="box resumo-executivo" id="blocoResumoExecutivo" hidden>
+        <div class="resumo-executivo-topo">
+            <h2>Resumo Executivo & Projeção</h2>
+            <span class="badge-executivo">Modo Executivo</span>
+        </div>
+        <p class="resumo-executivo-texto" id="textoResumoExecutivo"></p>
+        <div class="resumo-metricas">
+            <div class="metrica-mini">
+                <span>Média diária (ativos)</span>
+                <strong id="execMediaDiaria">0 / dia</strong>
+            </div>
+            <div class="metrica-mini">
+                <span>Projeção 30 dias (ritmo atual)</span>
+                <strong id="execProjecao30">0</strong>
+            </div>
+            <div class="metrica-mini">
+                <span>Participação Filiações</span>
+                <strong id="execTaxaFiliacao">0%</strong>
+            </div>
+            <div class="metrica-mini">
+                <span>Destaque do período</span>
+                <strong id="execDestaque">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="box comparativo" aria-labelledby="tituloComparativo">
+        <h2 id="tituloComparativo">Comparativo semanal</h2>
+        <p class="comparativo-nota" id="regraComparativo">Os últimos 7 dias terminam hoje ou na Data Final selecionada. A Data Inicial continua valendo para o restante do painel; o comparativo mantém dois períodos completos.</p>
+        <div class="tabela-wrap" role="region" aria-labelledby="tituloComparativo" tabindex="0">
+            <table aria-labelledby="tituloComparativo" aria-describedby="regraComparativo baseComparativo">
+                <thead>
+                    <tr>
+                        <th scope="col">Indicador</th>
+                        <th scope="col">Últimos 7 dias <span class="comparativo-data" id="comparativoDiasRecentes"></span></th>
+                        <th scope="col">7 dias anteriores <span class="comparativo-data" id="comparativoDiasAnteriores"></span></th>
+                        <th scope="col">Diferença</th>
+                        <th scope="col">Variação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="comparativoQuantidade">
+                        <th scope="row">Quantidade</th>
+                        <td>—</td><td>—</td><td>—</td><td>—</td>
+                    </tr>
+                    <tr id="comparativoFiliacoes">
+                        <th scope="row">Filiações (venda nova)</th>
+                        <td>—</td><td>—</td><td>—</td><td>—</td>
+                    </tr>
+                    <tr id="comparativoRefiliacoes">
+                        <th scope="row">Refiliações</th>
+                        <td>—</td><td>—</td><td>—</td><td>—</td>
+                    </tr>
+                    <tr id="comparativoDesfiliados">
+                        <th scope="row">Cancelados</th>
+                        <td>—</td><td>—</td><td>—</td><td>—</td>
+                    </tr>
+                    <tr id="comparativoSaldo">
+                        <th scope="row">Saldo (Novos − Cancelados)</th>
+                        <td>—</td><td>—</td><td>—</td><td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="comparativo-nota" id="baseComparativo">Sem base: não é possível calcular a variação percentual quando o total anterior é zero.</p>
+    </section>
+
+    <div class="grid-graficos">
+        <div class="box">
+            <div class="box-header">
+                <h2>Performance por Vendedor / Categoria</h2>
+                <span class="dica-clique">Clique na barra para filtrar</span>
+            </div>
+            <canvas id="graficoBarras" height="120"></canvas>
+        </div>
+        <div class="box">
+            <div class="box-header">
+                <h2>Distribuição por Tipo de Venda</h2>
+                <span class="dica-clique">Clique na fatia para filtrar</span>
+            </div>
+            <canvas id="graficoRosca" height="180"></canvas>
+        </div>
+    </div>
+
+    <div class="box" id="blocoTabelaDetalhada">
+        <h2>Registros Filtrados (até 100 linhas)</h2>
+        <div class="tabela-wrap">
+            <table id="tabelaRegistros">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="./reflexao-diaria.js"></script>
+<script>
+    const ABAS_PLANILHA = [
+        {
+            nome: "Controle Geral",
+            url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQY_opWF4A33g4TsMxidErNCb6AvkFYnZ7MSaeT0FltfQ6rGD7FA9r4PoxkTWNU3DlxxpCiYd2F7Rkz/pub?gid=1097497508&single=true&output=csv"
+        },
+        {
+            nome: "Cancelamentos",
+            url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQY_opWF4A33g4TsMxidErNCb6AvkFYnZ7MSaeT0FltfQ6rGD7FA9r4PoxkTWNU3DlxxpCiYd2F7Rkz/pub?gid=891077942&single=true&output=csv"
+        }
+    ];
+
+    let baseDeDados = [];
+    let ultimosFiltrados = [];
+    let chartBarras = null;
+    let chartRosca = null;
+    let crossFilterAtivo = null; // { tipo: "vendedor" | "tipoVenda", valor: string }
+
+    const linhasComparativo = {
+        quantidade: "comparativoQuantidade",
+        filiacoes: "comparativoFiliacoes",
+        refiliacoes: "comparativoRefiliacoes",
+        desfiliados: "comparativoDesfiliados",
+        saldo: "comparativoSaldo"
+    };
+    const formatoDiaComparativo = new Intl.DateTimeFormat("pt-BR");
+    const formatoDiferenca = new Intl.NumberFormat("pt-BR", { signDisplay: "exceptZero" });
+    const formatoVariacao = new Intl.NumberFormat("pt-BR", {
+        style: "percent",
+        signDisplay: "exceptZero",
+        maximumFractionDigits: 1
+    });
+
+    function normalizar(texto) {
+        return String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+    function parseNumeroBR(val) {
+        if (val === undefined || val === null) return 0;
+        let s = String(val).replace(/[^\d.,-]/g, "").trim();
+        if (!s || s === "-" || s === ".") return 0;
+        if (s.includes(",") && s.includes(".")) {
+            s = s.replace(/\./g, "").replace(",", ".");
+        } else if (s.includes(",")) {
+            s = s.replace(",", ".");
+        }
+        const n = parseFloat(s);
+        return Number.isNaN(n) ? 0 : n;
+    }
+
+    function parseDataParaTimestamp(valor) {
+        if (!valor) return null;
+        const txt = String(valor).trim().split(" ")[0];
+
+        let m = txt.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+        if (m) {
+            let dia = parseInt(m[1], 10);
+            let mes = parseInt(m[2], 10) - 1;
+            let ano = parseInt(m[3], 10);
+            if (ano < 100) ano += 2000;
+            const dt = new Date(ano, mes, dia);
+            return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+        }
+
+        m = txt.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (m) {
+            const dt = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+            return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+        }
+
+        return null;
+    }
+
+    function parseInputDate(inputId, fimDoDia = false) {
+        const val = document.getElementById(inputId).value;
+        if (!val) return null;
+        const [ano, mes, dia] = val.split("-").map(Number);
+        if (!ano || !mes || !dia) return null;
+        const dt = fimDoDia
+            ? new Date(ano, mes - 1, dia, 23, 59, 59, 999)
+            : new Date(ano, mes - 1, dia, 0, 0, 0, 0);
+        return dt.getTime();
+    }
+
+    function separarCsvLinha(linha) {
+        const out = [];
+        let atual = "";
+        let aspas = false;
+        for (let i = 0; i < linha.length; i++) {
+            const ch = linha[i];
+            if (ch === '"') {
+                if (aspas && linha[i + 1] === '"') {
+                    atual += '"';
+                    i++;
+                } else {
+                    aspas = !aspas;
+                }
+            } else if (ch === "," && !aspas) {
+                out.push(atual.trim());
+                atual = "";
+            } else {
+                atual += ch;
+            }
+        }
+        out.push(atual.trim());
+        return out;
+    }
+
+    function converterCsv(csv, nomeAba) {
+        const linhas = csv.split(/\r?\n/).filter(l => l.trim() !== "");
+        if (!linhas.length) return [];
+
+        let idxCab = linhas.findIndex(l => {
+            const n = normalizar(l);
+            return n.includes("vendedor") || n.includes("lider") || n.includes("data") || n.includes("valor");
+        });
+        if (idxCab === -1) idxCab = 0;
+
+        const cabecalhos = separarCsvLinha(linhas[idxCab]);
+
+        return linhas.slice(idxCab + 1).map(linha => {
+            const cols = separarCsvLinha(linha);
+            const row = { _aba: nomeAba };
+
+            cabecalhos.forEach((nomeCol, i) => {
+                const chave = nomeCol || `Col_${i + 1}`;
+                row[chave] = cols[i] || "";
+                row[`_k_${normalizar(chave)}`] = cols[i] || "";
+            });
+
+            const primeiraCol = normalizar(cols[0] || "");
+            const tipoTexto = normalizar(row["_k_tipo de venda"] || row["_k_tipo"] || "");
+            if (primeiraCol.startsWith("total") || tipoTexto === "total geral") {
+                return null;
+            }
+
+            const rawData = row["_k_data"] || row["_k_data venda"] || row["_k_data da venda"] || "";
+            const rawQtd = row["_k_quantidade"] ?? row["_k_qtd"];
+            const rawValor = row["_k_valor"] ?? row["_k_faturamento"] ?? row["_k_total"] ?? "";
+
+            row._lider = row["_k_lider"] || "";
+            row._setor = row["_k_setor"] || "";
+            row._tipo = row["_k_tipo de venda"] || row["_k_tipo"] || "";
+            row._vendedor = row["_k_vendedor"] || "";
+            row._timestamp = parseDataParaTimestamp(rawData);
+            row._qtd = (rawQtd !== undefined && String(rawQtd).trim() !== "") ? parseNumeroBR(rawQtd) : 1;
+            row._valor = parseNumeroBR(rawValor);
+
+            return row;
+        }).filter(Boolean).filter(r =>
+            Object.entries(r).some(([k, v]) => !k.startsWith("_") && String(v).trim() !== "")
+        );
+    }
+
+    async function iniciar() {
+        const statusEl = document.getElementById("status");
+        statusEl.innerText = "Sincronizando...";
+        baseDeDados = [];
+        let okCount = 0;
+
+        for (const aba of ABAS_PLANILHA) {
+            if (!aba.url || aba.url.includes("LINK_CSV")) continue;
+            try {
+                const res = await fetch(aba.url + (aba.url.includes("?") ? "&" : "?") + "t=" + Date.now());
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const txt = await res.text();
+                baseDeDados.push(...converterCsv(txt, aba.nome));
+                okCount++;
+            } catch (e) {
+                console.error("Erro na aba:", aba.nome, e);
+            }
+        }
+
+        if (okCount === 0) {
+            statusEl.innerText = "Falha ao carregar dados";
+            return;
+        }
+
+        statusEl.innerText = `${okCount} aba(s) • ${baseDeDados.length} linhas`;
+        preencherAbas();
+        reconstruirFiltrosEAtualizar();
+    }
+
+    function preencherAbas() {
+        const sel = document.getElementById("filtroAba");
+        const atual = sel.value;
+        sel.innerHTML = '<option value="todas">Todas as abas</option>';
+        [...new Set(baseDeDados.map(d => d._aba))].forEach(nome => {
+            const op = document.createElement("option");
+            op.value = nome;
+            op.textContent = nome;
+            sel.appendChild(op);
+        });
+        if ([...sel.options].some(o => o.value === atual)) sel.value = atual;
+    }
+
+    function dadosBaseAtual() {
+        const aba = document.getElementById("filtroAba").value;
+        return aba === "todas" ? baseDeDados : baseDeDados.filter(d => d._aba === aba);
+    }
+
+    function repovoarSelect(id, lista, labelPadrao) {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = `<option value="todos">${labelPadrao}</option>`;
+        const vals = [...new Set(lista.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+        vals.forEach(v => {
+            const op = document.createElement("option");
+            op.value = v;
+            op.textContent = v;
+            sel.appendChild(op);
+        });
+        if ([...sel.options].some(o => o.value === prev)) {
+            sel.value = prev;
+        } else {
+            sel.value = "todos";
+        }
+    }
+
+    function atualizarVendedoresCascata() {
+        const dados = dadosBaseAtual();
+        const lider = document.getElementById("filtroLider").value;
+        const setor = document.getElementById("filtroSetor").value;
+
+        const filtradosPorHierarquia = dados.filter(d => {
+            if (lider !== "todos" && d._lider !== lider) return false;
+            if (setor !== "todos" && d._setor !== setor) return false;
+            return true;
+        });
+
+        repovoarSelect("filtroVendedor", filtradosPorHierarquia.map(d => d._vendedor), "Todos os vendedores");
+    }
+
+    function aoMudarAba() {
+        crossFilterAtivo = null;
+        atualizarBarraCrossFilter();
+        reconstruirFiltrosEAtualizar();
+    }
+
+    function aoMudarLiderOuSetor() {
+        atualizarVendedoresCascata();
+        atualizarPainel();
+    }
+
+    function reconstruirFiltrosEAtualizar() {
+        const dados = dadosBaseAtual();
+        repovoarSelect("filtroLider", dados.map(d => d._lider), "Todos os líderes");
+        repovoarSelect("filtroSetor", dados.map(d => d._setor), "Todos os setores");
+        repovoarSelect("filtroTipo", dados.map(d => d._tipo), "Todos os tipos");
+        atualizarVendedoresCascata();
+        atualizarPainel();
+    }
+
+    function atualizarBarraCrossFilter() {
+        const barra = document.getElementById("barraCrossfilter");
+        const texto = document.getElementById("textoCrossfilter");
+        if (!crossFilterAtivo) {
+            barra.hidden = true;
+            return;
+        }
+        const prefixo = crossFilterAtivo.tipo === "vendedor" ? "Vendedor/Categoria" : "Tipo de Venda";
+        texto.textContent = `${prefixo}: ${crossFilterAtivo.valor}`;
+        barra.hidden = false;
+    }
+
+    function aplicarCrossFilter(tipo, valor) {
+        if (crossFilterAtivo && crossFilterAtivo.tipo === tipo && crossFilterAtivo.valor === valor) {
+            crossFilterAtivo = null;
+        } else {
+            crossFilterAtivo = { tipo, valor };
+        }
+        atualizarBarraCrossFilter();
+        atualizarPainel();
+    }
+
+    function limparCrossFilter() {
+        crossFilterAtivo = null;
+        atualizarBarraCrossFilter();
+        atualizarPainel();
+    }
+
+    function limparFiltros() {
+        document.getElementById("dataInicio").value = "";
+        document.getElementById("dataFim").value = "";
+        document.getElementById("filtroLider").value = "todos";
+        document.getElementById("filtroSetor").value = "todos";
+        document.getElementById("filtroTipo").value = "todos";
+        crossFilterAtivo = null;
+        atualizarBarraCrossFilter();
+        atualizarVendedoresCascata();
+        document.getElementById("filtroVendedor").value = "todos";
+        atualizarPainel();
+    }
+
+    function alternarModoVisualizacao(modo) {
+        const isExecutivo = modo === "executivo";
+        document.body.classList.toggle("modo-executivo", isExecutivo);
+        document.getElementById("btnModoExecutivo").classList.toggle("ativo", isExecutivo);
+        document.getElementById("btnModoOperacional").classList.toggle("ativo", !isExecutivo);
+        document.getElementById("blocoResumoExecutivo").hidden = !isExecutivo;
+        document.getElementById("blocoTabelaDetalhada").hidden = isExecutivo;
+    }
+
+    function exportarCsvAtual() {
+        if (!ultimosFiltrados.length) {
+            alert("Não há registros filtrados para exportar no momento.");
+            return;
+        }
+        const colunas = ["_aba", ...Object.keys(ultimosFiltrados[0]).filter(k => !k.startsWith("_"))];
+        const cabecalho = colunas.map(c => (c === "_aba" ? "Aba" : c));
+        const escapar = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+        const conteudo = "\uFEFF" + [
+            cabecalho.map(escapar).join(";"),
+            ...ultimosFiltrados.map(item => colunas.map(col => escapar(item[col])).join(";"))
+        ].join("\r\n");
+
+        const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const hoje = new Date().toISOString().slice(0, 10);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `bi-comercial-filtrado-${hoje}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    function criarTotaisIndicadores() {
+        return {
+            quantidade: 0,
+            clientesNovos: 0,
+            filiacoes: 0,
+            refiliacoes: 0,
+            desfiliados: 0,
+            saldo: 0
+        };
+    }
+
+    function ehCancelamento(item, tipoNormalizado) {
+        const abaCancel = normalizar(item._aba).includes("cancel") || normalizar(item._aba).includes("desfili");
+        const tipoCancel = tipoNormalizado.includes("cancel") || tipoNormalizado.includes("desfili");
+        return abaCancel || tipoCancel;
+    }
+
+    function somarIndicadores(totais, quantidade, tipoNormalizado, isCancel) {
+        if (isCancel) {
+            totais.desfiliados += quantidade;
+        } else if (tipoNormalizado.includes("refilia")) {
+            totais.refiliacoes += quantidade;
+            totais.clientesNovos += quantidade;
+            totais.quantidade += quantidade;
+        } else if (tipoNormalizado.includes("venda nova") || tipoNormalizado.includes("filia")) {
+            totais.filiacoes += quantidade;
+            totais.clientesNovos += quantidade;
+            totais.quantidade += quantidade;
+        }
+        totais.saldo = totais.clientesNovos - totais.desfiliados;
+    }
+
+    function deslocarDia(timestamp, dias) {
+        const data = new Date(timestamp);
+        return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias).getTime();
+    }
+
+    function renderComparativo(semanaRecente, semanaAnterior, dataReferencia) {
+        const formatarPeriodo = (inicio, fim) =>
+            `${formatoDiaComparativo.format(deslocarDia(dataReferencia, inicio))} a ${formatoDiaComparativo.format(deslocarDia(dataReferencia, fim))}`;
+        document.getElementById("comparativoDiasRecentes").textContent = formatarPeriodo(-6, 0);
+        document.getElementById("comparativoDiasAnteriores").textContent = formatarPeriodo(-13, -7);
+
+        for (const [indicador, id] of Object.entries(linhasComparativo)) {
+            const elLinha = document.getElementById(id);
+            if (!elLinha) continue;
+            const recente = semanaRecente[indicador] ?? 0;
+            const anterior = semanaAnterior[indicador] ?? 0;
+            const diferenca = recente - anterior;
+            const tendencia = diferenca > 0 ? "alta" : diferenca < 0 ? "queda" : "estavel";
+            const [, celulaRecente, celulaAnterior, celulaDiferenca, celulaVariacao] = elLinha.cells;
+
+            celulaRecente.textContent = recente.toLocaleString("pt-BR");
+            celulaAnterior.textContent = anterior.toLocaleString("pt-BR");
+            celulaDiferenca.textContent = formatoDiferenca.format(diferenca);
+            celulaDiferenca.dataset.tendencia = tendencia;
+            celulaVariacao.textContent = anterior === 0 ? "Sem base" : formatoVariacao.format(diferenca / Math.abs(anterior));
+            celulaVariacao.dataset.tendencia = anterior === 0 ? "estavel" : tendencia;
+        }
+    }
+
+    function renderResumoExecutivo(totais, diasAtivos, porVendedor, semanaRecente, semanaAnterior) {
+        const dias = Math.max(diasAtivos, 1);
+        const saldoDiario = totais.saldo / dias;
+        const projecao30Saldo = Math.round(saldoDiario * 30);
+
+        const taxaFiliacao = totais.clientesNovos > 0
+            ? ((totais.filiacoes / totais.clientesNovos) * 100).toFixed(1).replace(".", ",") + "%"
+            : "0%";
+
+        const ranking = Object.entries(porVendedor).sort((a, b) => b[1] - a[1]);
+        const top1 = ranking.length ? ranking[0][0] : "—";
+
+        const diffSaldoSemanal = (semanaRecente.saldo ?? 0) - (semanaAnterior.saldo ?? 0);
+        let tendenciaTexto = "saldo estável na comparação semanal";
+        if (diffSaldoSemanal > 0) {
+            tendenciaTexto = `melhora de +${diffSaldoSemanal.toLocaleString("pt-BR")} no saldo nos últimos 7 dias frente à semana anterior`;
+        } else if (diffSaldoSemanal < 0) {
+            tendenciaTexto = `queda de ${diffSaldoSemanal.toLocaleString("pt-BR")} no saldo nos últimos 7 dias frente à semana anterior`;
+        }
+
+        const sinalSaldo = totais.saldo > 0 ? "+" : "";
+        document.getElementById("textoResumoExecutivo").textContent =
+            `No recorte atual foram contabilizados ${totais.clientesNovos.toLocaleString("pt-BR")} clientes novos (${totais.filiacoes.toLocaleString("pt-BR")} filiações e ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações) e ${totais.desfiliados.toLocaleString("pt-BR")} cancelados, resultando em saldo de ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} e ${tendenciaTexto}. Mantendo o ritmo de ${saldoDiario >= 0 ? "+" : ""}${saldoDiario.toFixed(1).replace(".", ",")} de saldo por dia ativo, a projeção para 30 dias é de ${sinalSaldo}${projecao30Saldo.toLocaleString("pt-BR")}.`;
+
+        document.getElementById("execMediaDiaria").textContent = `${saldoDiario >= 0 ? "+" : ""}${saldoDiario.toFixed(1).replace(".", ",")} / dia`;
+        document.getElementById("execProjecao30").textContent = `${sinalSaldo}${projecao30Saldo.toLocaleString("pt-BR")} un.`;
+        document.getElementById("execTaxaFiliacao").textContent = taxaFiliacao;
+        document.getElementById("execDestaque").textContent = top1;
+    }
+
+    function atualizarPainel() {
+        const dados = dadosBaseAtual();
+        const tsInicio = parseInputDate("dataInicio", false);
+        const tsFim = parseInputDate("dataFim", true);
+        const lider = document.getElementById("filtroLider").value;
+        const setor = document.getElementById("filtroSetor").value;
+        const tipo = document.getElementById("filtroTipo").value;
+        const vendedor = document.getElementById("filtroVendedor").value;
+
+        const dataReferencia = tsFim ?? Date.now();
+        const inicioSemanaAnterior = deslocarDia(dataReferencia, -13);
+        const inicioSemanaRecente = deslocarDia(dataReferencia, -6);
+        const fimComparativo = deslocarDia(dataReferencia, 1);
+        const semanaAnterior = criarTotaisIndicadores();
+        const semanaRecente = criarTotaisIndicadores();
+
+        const totais = criarTotaisIndicadores();
+        let totalValor = 0;
+        const porVendedor = {};
+        const porTipo = {};
+        const filtrados = [];
+        const diasComRegistro = new Set();
+
+        dados.forEach(item => {
+            if (lider !== "todos" && item._lider !== lider) return;
+            if (setor !== "todos" && item._setor !== setor) return;
+            if (tipo !== "todos" && item._tipo !== tipo) return;
+            if (vendedor !== "todos" && item._vendedor !== vendedor) return;
+
+            const timestamp = item._timestamp;
+            const tipoNormalizado = normalizar(item._tipo);
+            const isCancel = ehCancelamento(item, tipoNormalizado);
+            const rotuloTipo = item._tipo || (isCancel ? "Cancelado" : "Outros");
+
+            if (crossFilterAtivo) {
+                if (crossFilterAtivo.tipo === "vendedor") {
+                    const chaveVendItem = item._vendedor || item._setor || item._aba;
+                    if (chaveVendItem !== crossFilterAtivo.valor) return;
+                } else if (crossFilterAtivo.tipo === "tipoVenda") {
+                    if (rotuloTipo !== crossFilterAtivo.valor) return;
+                }
+            }
+
+            if (timestamp !== null && timestamp >= inicioSemanaAnterior && timestamp < fimComparativo) {
+                const semana = timestamp >= inicioSemanaRecente ? semanaRecente : semanaAnterior;
+                somarIndicadores(semana, item._qtd, tipoNormalizado, isCancel);
+            }
+
+            if (tsInicio !== null || tsFim !== null) {
+                if (timestamp === null) return;
+                if (tsInicio !== null && timestamp < tsInicio) return;
+                if (tsFim !== null && timestamp > tsFim) return;
+            }
+
+            filtrados.push(item);
+            somarIndicadores(totais, item._qtd, tipoNormalizado, isCancel);
+            totalValor += item._valor;
+
+            if (timestamp !== null) {
+                const dt = new Date(timestamp);
+                diasComRegistro.add(`${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`);
+            }
+
+            const chaveVend = item._vendedor || item._setor || item._aba;
+            const met = item._valor > 0 ? item._valor : item._qtd;
+            porVendedor[chaveVend] = (porVendedor[chaveVend] || 0) + met;
+
+            porTipo[rotuloTipo] = (porTipo[rotuloTipo] || 0) + item._qtd;
+        });
+
+        ultimosFiltrados = filtrados;
+
+        document.getElementById("kpiQtd").innerText = totais.quantidade.toLocaleString("pt-BR");
+        document.getElementById("kpiValor").innerText = totalValor.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+        document.getElementById("kpiFiliacoes").innerText = totais.filiacoes.toLocaleString("pt-BR");
+        document.getElementById("kpiRefiliacoes").innerText = totais.refiliacoes.toLocaleString("pt-BR");
+        document.getElementById("kpiDesfiliados").innerText = totais.desfiliados.toLocaleString("pt-BR");
+
+        const elSaldo = document.getElementById("kpiSaldo");
+        const cardSaldo = document.getElementById("cardSaldo");
+        const sinalSaldo = totais.saldo > 0 ? "+" : "";
+        elSaldo.innerText = `${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")}`;
+        const saldoNegativo = totais.saldo < 0;
+        elSaldo.className = `kpi-valor ${saldoNegativo ? "valor-negativo" : "valor-positivo"}`;
+        cardSaldo.className = `kpi ${saldoNegativo ? "kpi--saldo-negativo" : "kpi--saldo-positivo"}`;
+
+        renderResumoExecutivo(totais, diasComRegistro.size, porVendedor, semanaRecente, semanaAnterior);
+        renderComparativo(semanaRecente, semanaAnterior, dataReferencia);
+        renderBarras(porVendedor, totalValor > 0 ? "Valor (R$)" : "Quantidade");
+        renderRosca(porTipo);
+        renderTabela(filtrados);
+    }
+
+    function renderBarras(mapa, rotulo) {
+        const ctx = document.getElementById("graficoBarras").getContext("2d");
+        if (chartBarras) chartBarras.destroy();
+        const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 12);
+
+        const coresBarras = top.map(([nome]) => {
+            if (crossFilterAtivo && crossFilterAtivo.tipo === "vendedor") {
+                return crossFilterAtivo.valor === nome ? "#34d399" : "rgba(16, 185, 129, 0.25)";
+            }
+            return "#10b981";
+        });
+
+        chartBarras = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: top.map(x => x[0]),
+                datasets: [{
+                    label: rotulo,
+                    data: top.map(x => x[1]),
+                    backgroundColor: coresBarras,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                onClick: (_event, elementos) => {
+                    if (!elementos.length) return;
+                    const idx = elementos[0].index;
+                    aplicarCrossFilter("vendedor", top[idx][0]);
+                },
+                onHover: (event, elementos) => {
+                    if (event.native?.target) {
+                        event.native.target.style.cursor = elementos.length ? "pointer" : "default";
+                    }
+                },
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
+                    x: { ticks: { color: "#cbd5e1" }, grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    function renderRosca(mapa) {
+        const ctx = document.getElementById("graficoRosca").getContext("2d");
+        if (chartRosca) chartRosca.destroy();
+        const entries = Object.entries(mapa);
+        const coresPadrao = ["#10b981", "#3b82f6", "#f59e0b", "#8b5cf6", "#ef4444", "#06b6d4"];
+
+        const coresFatia = entries.map(([nome], i) => {
+            const base = coresPadrao[i % coresPadrao.length];
+            if (crossFilterAtivo && crossFilterAtivo.tipo === "tipoVenda" && crossFilterAtivo.valor !== nome) {
+                return base + "40";
+            }
+            return base;
+        });
+
+        chartRosca = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: entries.map(x => x[0]),
+                datasets: [{
+                    data: entries.map(x => x[1]),
+                    backgroundColor: coresFatia
+                }]
+            },
+            options: {
+                responsive: true,
+                onClick: (_event, elementos) => {
+                    if (!elementos.length) return;
+                    const idx = elementos[0].index;
+                    aplicarCrossFilter("tipoVenda", entries[idx][0]);
+                },
+                onHover: (event, elementos) => {
+                    if (event.native?.target) {
+                        event.native.target.style.cursor = elementos.length ? "pointer" : "default";
+                    }
+                },
+                plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1" } } }
+            }
+        });
+    }
+
+    function renderTabela(linhas) {
+        const thead = document.querySelector("#tabelaRegistros thead");
+        const tbody = document.querySelector("#tabelaRegistros tbody");
+        thead.innerHTML = "";
+        tbody.innerHTML = "";
+        if (!linhas.length) return;
+
+        const colsVisiveis = ["_aba", ...Object.keys(linhas[0]).filter(k => !k.startsWith("_")).slice(0, 8)];
+        const trH = document.createElement("tr");
+        colsVisiveis.forEach(c => {
+            const th = document.createElement("th");
+            th.innerText = c === "_aba" ? "Aba" : c;
+            trH.appendChild(th);
+        });
+        thead.appendChild(trH);
+
+        linhas.slice(0, 100).forEach(item => {
+            const tr = document.createElement("tr");
+            colsVisiveis.forEach(c => {
+                const td = document.createElement("td");
+                td.innerText = item[c] || "";
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+    }
+
+    iniciar();
+</script>
+</body>
+</html>
