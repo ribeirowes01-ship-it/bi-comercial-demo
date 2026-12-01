@@ -15,6 +15,7 @@
             --accent: #10b981;
             --accent-dark: #059669;
             --danger: #f43f5e;
+            --warning: #f59e0b;
             --border: rgba(148, 163, 184, 0.16);
         }
 
@@ -129,91 +130,6 @@
         .btn-secundario:hover {
             border-color: var(--accent);
             color: #a7f3d0;
-        }
-
-        .reflexao {
-            margin-bottom: 20px;
-            padding: 16px 20px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            background: linear-gradient(120deg, rgba(16, 185, 129, 0.09), transparent 65%), var(--surface);
-        }
-
-        .reflexao-cabecalho {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 4px 16px;
-            margin-bottom: 12px;
-        }
-
-        .reflexao-cabecalho h2 {
-            margin: 0;
-            font-size: 15px;
-        }
-
-        .reflexao-cabecalho time {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .reflexao-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-            gap: 12px;
-        }
-
-        .reflexao-card {
-            padding: 12px 15px;
-            border: 1px solid var(--border);
-            border-left: 2px solid var(--accent);
-            border-radius: 10px;
-            background: rgba(15, 23, 42, 0.48);
-        }
-
-        .reflexao-card--versiculo { border-left-color: #cbb887; }
-
-        .reflexao-card h3 {
-            margin: 0 0 6px;
-            color: #a7f3d0;
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .reflexao-card--versiculo h3 { color: #e5d5ad; }
-
-        .reflexao-texto,
-        .reflexao-texto p {
-            margin: 0;
-            font-family: Georgia, serif;
-            font-size: 17px;
-            line-height: 1.45;
-        }
-
-        .reflexao-fonte {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 2px 10px;
-            margin: 6px 0 0;
-            color: #cbd5e1;
-            font-size: 12px;
-        }
-
-        .reflexao-fonte cite { font-style: normal; }
-
-        .reflexao-fonte a {
-            color: var(--muted);
-            text-underline-offset: 2px;
-        }
-
-        .reflexao-fonte a:hover { color: var(--text); }
-
-        @media (max-width: 640px) {
-            .reflexao { padding: 14px; }
-            .reflexao-grid { grid-template-columns: minmax(0, 1fr); }
         }
 
         .filtros-wrapper {
@@ -479,6 +395,112 @@
             color: #94a3b8;
         }
 
+        /* Módulo de Diagnóstico de Cancelamentos & Redução de Custos */
+        .diagnostico-cancelamentos {
+            margin-bottom: 20px;
+            border-left: 4px solid var(--danger);
+            background: linear-gradient(120deg, rgba(244, 63, 94, 0.08), transparent 65%), var(--surface);
+        }
+
+        .diagnostico-topo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .diagnostico-topo h2 { margin: 0; }
+
+        .badge-alerta {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fecdd3;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .diagnostico-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 960px) {
+            .diagnostico-grid { grid-template-columns: 1fr; }
+        }
+
+        .subcard-diag {
+            background: rgba(15, 23, 42, 0.52);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .subcard-diag h3 {
+            margin: 0 0 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+        }
+
+        .lista-ranking {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .item-ranking {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+        }
+
+        .item-ranking-linha {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-ranking-nome {
+            color: #f1f5f9;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .item-ranking-valor {
+            color: #fda4af;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .barra-progresso {
+            width: 100%;
+            height: 6px;
+            background: rgba(148, 163, 184, 0.15);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .barra-progresso > span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #f43f5e, #fb7185);
+            border-radius: 999px;
+        }
+
         .grid-graficos {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -535,11 +557,6 @@
         }
 
         .comparativo .tabela-wrap { margin: 14px 0 10px; }
-
-        .comparativo .tabela-wrap:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
 
         .comparativo table { font-variant-numeric: tabular-nums; }
 
@@ -608,27 +625,6 @@
             <button type="button" class="btn-atualizar" onclick="iniciar()">Atualizar agora</button>
         </div>
     </div>
-
-    <section class="reflexao" id="reflexaoDiaria" aria-labelledby="tituloReflexao" hidden>
-        <div class="reflexao-cabecalho">
-            <h2 id="tituloReflexao">Reflexão do dia</h2>
-            <time id="dataReflexao"></time>
-        </div>
-        <div class="reflexao-grid">
-            <div class="reflexao-card">
-                <h3>Frase motivacional</h3>
-                <p class="reflexao-texto" id="fraseDiaria"></p>
-            </div>
-            <div class="reflexao-card reflexao-card--versiculo">
-                <h3>Versículo do dia</h3>
-                <blockquote class="reflexao-texto"><p id="versiculoDiario"></p></blockquote>
-                <p class="reflexao-fonte">
-                    <strong><a id="referenciaDiaria" target="_blank" rel="noopener noreferrer"></a></strong>
-                    <cite>Bíblia Portuguesa Mundial</cite>
-                </p>
-            </div>
-        </div>
-    </section>
 
     <div class="filtros-wrapper">
         <div class="filtros-card">
@@ -704,6 +700,28 @@
         </div>
     </div>
 
+    <!-- NOVO BLOCO: Diagnóstico de Cancelamentos (Pareto 80/20 + Tipo de Serviço + Setor de Retenção) -->
+    <section class="box diagnostico-cancelamentos" aria-labelledby="tituloDiagCancelamentos">
+        <div class="diagnostico-topo">
+            <h2 id="tituloDiagCancelamentos">Diagnóstico de Cancelamentos & Corte de Perdas (Setor de Retenção)</h2>
+            <span class="badge-alerta" id="badgeParetoCancelamento">Top 3 motivos concentram 0,0% das perdas</span>
+        </div>
+        <div class="diagnostico-grid">
+            <div class="subcard-diag">
+                <h3>Principais Motivos de Cancelamento (Pareto)</h3>
+                <ul class="lista-ranking" id="listaMotivosCancelamento"></ul>
+            </div>
+            <div class="subcard-diag">
+                <h3>Cancelamentos por Tipo de Serviço</h3>
+                <ul class="lista-ranking" id="listaServicosCancelamento"></ul>
+            </div>
+            <div class="subcard-diag">
+                <h3>Atendentes do Setor (Usuário)</h3>
+                <ul class="lista-ranking" id="listaUsuariosCancelamento"></ul>
+            </div>
+        </div>
+    </section>
+
     <section class="box resumo-executivo" id="blocoResumoExecutivo">
         <div class="resumo-executivo-topo">
             <h2>Painel Executivo • Resumo, Percentuais & Meta</h2>
@@ -753,7 +771,7 @@
                 <small class="metrica-sub" id="execVarSemanalDetalhe">Últimos 7d vs. 7d anteriores</small>
             </div>
             <div class="metrica-mini">
-                <span>Destaque do período</span>
+                <span>Destaque comercial do período</span>
                 <strong id="execDestaque">—</strong>
                 <small class="metrica-sub" id="execDestaquePct">0,0% de participação</small>
             </div>
@@ -804,7 +822,7 @@
     <div class="box" style="margin-bottom: 20px;">
         <div class="box-header">
             <h2>Clientes Novos (Filiação + Refiliação) vs. Desfiliados</h2>
-            <span class="dica-clique">Comparativo de entradas e cancelamentos</span>
+            <span class="dica-clique">Comparativo diário de entradas e cancelamentos</span>
         </div>
         <canvas id="graficoSaldoComparativo" height="85"></canvas>
     </div>
@@ -812,7 +830,7 @@
     <div class="grid-graficos">
         <div class="box">
             <div class="box-header">
-                <h2>Performance por Vendedor / Categoria</h2>
+                <h2>Performance Comercial por Vendedor</h2>
                 <span class="dica-clique">Clique na barra para filtrar</span>
             </div>
             <canvas id="graficoBarras" height="120"></canvas>
@@ -849,7 +867,7 @@
         }
     ];
 
-    const STORAGE_KEY = "bi_comercial_prefs_v1";
+    const STORAGE_KEY = "bi_comercial_prefs_v2";
 
     let baseDeDados = [];
     let ultimosFiltrados = [];
@@ -895,14 +913,7 @@
     function formatarPctBR(valorPct, comSinal = false) {
         const num = Number.isFinite(valorPct) ? valorPct : 0;
         const prefixo = comSinal && num > 0 ? "+" : "";
-        return `${prefixo}${num.toFixed(1).replace(".", ",")}%`;
-    }
-
-    function formatarDataInput(dt) {
-        const ano = dt.getFullYear();
-        const mes = String(dt.getMonth() + 1).padStart(2, "0");
-        const dia = String(dt.getDate()).padStart(2, "0");
-        return `${ano}-${mes}-${dia}`;
+        return `${prefixo}${num.toFixed(1).replace(".", ",")}\%`; }  function formatarDataInput(dt) { const ano = dt.getFullYear(); const mes = String(dt.getMonth() + 1).padStart(2, "0"); const dia = String(dt.getDate()).padStart(2, "0"); return `${ano}-${mes}-${dia}`;
     }
 
     function normalizar(texto) {
@@ -991,18 +1002,9 @@
 
     function obterColunaDesfiliados(row) {
         const chavesPossiveis = [
-            "_k_desfiliados",
-            "_k_desfiliado",
-            "_k_desfiliacao",
-            "_k_desfiliacoes",
-            "_k_cancelamentos",
-            "_k_cancelamento",
-            "_k_cancelados",
-            "_k_cancelado",
-            "_k_saidas",
-            "_k_saida",
-            "_k_baixas",
-            "_k_baixa"
+            "_k_desfiliados", "_k_desfiliado", "_k_desfiliacao", "_k_desfiliacoes",
+            "_k_cancelamentos", "_k_cancelamento", "_k_cancelados", "_k_cancelado",
+            "_k_saidas", "_k_saida", "_k_baixas", "_k_baixa"
         ];
         for (const chave of chavesPossiveis) {
             if (row[chave] !== undefined && String(row[chave]).trim() !== "") {
@@ -1018,7 +1020,7 @@
 
         let idxCab = linhas.findIndex(l => {
             const n = normalizar(l);
-            return n.includes("vendedor") || n.includes("lider") || n.includes("data") || n.includes("valor") || n.includes("cancel") || n.includes("cliente");
+            return n.includes("vendedor") || n.includes("lider") || n.includes("data") || n.includes("matricula") || n.includes("filiado");
         });
         if (idxCab === -1) idxCab = 0;
 
@@ -1030,9 +1032,7 @@
             const row = { _aba: nomeAba };
 
             cabecalhos.forEach((nomeCol, i) => {
-                const chave = nomeCol || `Col_${i + 1}`;
-                row[chave] = cols[i] || "";
-                row[`_k_${normalizar(chave)}`] = cols[i] || "";
+                const chave = nomeCol || `Col_${i + 1}`; row[chave] = cols[i] \vert{}\vert{} ""; row[`_k_${normalizar(chave)}`] = cols[i] || "";
             });
 
             const primeiraCol = normalizar(cols[0] || "");
@@ -1041,17 +1041,21 @@
                 return null;
             }
 
-            const rawData = row["_k_data"] || row["_k_data venda"] || row["_k_data da venda"] || row["_k_data cancelamento"] || row["_k_data do cancelamento"] || "";
+            const rawData = row["_k_data"] || row["_k_data venda"] || row["_k_data da venda"] || row["_k_data cancelamento"] || "";
             const rawQtd = row["_k_quantidade"] ?? row["_k_qtd"];
             const rawValor = row["_k_valor"] ?? row["_k_faturamento"] ?? row["_k_total"] ?? "";
             const desfiliadosColuna = obterColunaDesfiliados(row);
             const tipoBruto = row["_k_tipo de venda"] || row["_k_tipo"] || row["_k_movimentacao"] || row["_k_status"] || "";
 
             row._lider = row["_k_lider"] || "";
-            row._setor = row["_k_setor"] || "";
+            row._setor = row["_k_setor"] || (abaCancel ? "Setor de Cancelamento" : "");
             row._tipo = tipoBruto || (abaCancel ? "Cancelamento" : "");
             row._forcarCancelamento = abaCancel;
-            row._vendedor = row["_k_vendedor"] || "";
+            // Na aba CANCELAMENTOS, "Usuário" é o operador do setor de cancelamento, não o vendedor comercial
+            row._vendedor = abaCancel ? "" : (row["_k_vendedor"] || "");
+            row._usuarioCancelamento = abaCancel ? (row["_k_usuario"] || "Não informado") : "";
+            row._motivoCancelamento = abaCancel ? (row["_k_motivo"] || "Sem motivo informado") : "";
+            row._tipoServicoCancelamento = abaCancel ? (row["_k_tipo de servico"] || row["_k_servico"] || "Não informado") : "";
             row._timestamp = parseDataParaTimestamp(rawData);
             row._qtd = (rawQtd !== undefined && String(rawQtd).trim() !== "") ? Math.abs(parseNumeroBR(rawQtd)) : 1;
             row._desfiliadosCol = desfiliadosColuna;
@@ -1106,8 +1110,8 @@
             return;
         }
 
-        statusEl.innerText = `${okCount} aba(s) • ${baseDeDados.length} linhas`;
-        syncEl.innerText = `Atualizado às ${formatoHora.format(agora)} • ${baseDeDados.length.toLocaleString("pt-BR")} linhas na base`;
+        statusEl.innerText = `${okCount} aba(s) •${baseDeDados.length} linhas`;
+        syncEl.innerText = `Atualizado às ${formatoHora.format(agora)} •${baseDeDados.length.toLocaleString("pt-BR")} linhas na base`;
         preencherAbas();
         reconstruirFiltrosEAtualizar();
     }
@@ -1235,8 +1239,8 @@
             barra.hidden = true;
             return;
         }
-        const prefixo = crossFilterAtivo.tipo === "vendedor" ? "Vendedor/Categoria" : "Tipo";
-        texto.textContent = `${prefixo}: ${crossFilterAtivo.valor}`;
+        const prefixo = crossFilterAtivo.tipo === "vendedor" ? "Vendedor" : "Tipo";
+        texto.textContent = `${prefixo}:${crossFilterAtivo.valor}`;
         barra.hidden = false;
     }
 
@@ -1287,19 +1291,7 @@
         }
         const colunas = ["_aba", ...Object.keys(ultimosFiltrados[0]).filter(k => !k.startsWith("_"))];
         const cabecalho = colunas.map(c => (c === "_aba" ? "Aba" : c));
-        const escapar = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
-
-        const conteudo = "\uFEFF" + [
-            cabecalho.map(escapar).join(";"),
-            ...ultimosFiltrados.map(item => colunas.map(col => escapar(item[col])).join(";"))
-        ].join("\r\n");
-
-        const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const hoje = new Date().toISOString().slice(0, 10);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `bi-comercial-filtrado-${hoje}.csv`;
+        const escapar = val => `"${String(val ?? "").replace(/"/g, '""')}"`;  const conteudo = "\uFEFF" + [ cabecalho.map(escapar).join(";"), ...ultimosFiltrados.map(item => colunas.map(col => escapar(item[col])).join(";")) ].join("\r\n");  const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8;" }); const url = URL.createObjectURL(blob); const hoje = new Date().toISOString().slice(0, 10); const link = document.createElement("a"); link.href = url; link.download = `bi-comercial-filtrado-${hoje}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -1350,62 +1342,54 @@
         return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias).getTime();
     }
 
-    function renderComparativo(semanaRecente, semanaAnterior, dataReferencia) {
-        const formatarPeriodo = (inicio, fim) =>
-            `${formatoDiaComparativo.format(deslocarDia(dataReferencia, inicio))} a ${formatoDiaComparativo.format(deslocarDia(dataReferencia, fim))}`;
-        document.getElementById("comparativoDiasRecentes").textContent = formatarPeriodo(-6, 0);
-        document.getElementById("comparativoDiasAnteriores").textContent = formatarPeriodo(-13, -7);
+    function renderListaRanking(elementId, mapa, limite = 6, textoVazio = "Sem cancelamentos no filtro atual") {
+        const ul = document.getElementById(elementId);
+        ul.innerHTML = "";
+        const ordenado = Object.entries(mapa).sort((a, b) => b[1] - a[1]);
+        const total = ordenado.reduce((acc, [, val]) => acc + val, 0);
 
-        for (const [indicador, id] of Object.entries(linhasComparativo)) {
-            const recente = semanaRecente[indicador];
-            const anterior = semanaAnterior[indicador];
-            const diferenca = recente - anterior;
-            const tendencia = diferenca > 0 ? "alta" : diferenca < 0 ? "queda" : "estavel";
-            const [, celulaRecente, celulaAnterior, celulaDiferenca, celulaVariacao] = document.getElementById(id).cells;
-
-            celulaRecente.textContent = recente.toLocaleString("pt-BR");
-            celulaAnterior.textContent = anterior.toLocaleString("pt-BR");
-            celulaDiferenca.textContent = formatoDiferenca.format(diferenca);
-            celulaDiferenca.dataset.tendencia = tendencia;
-            celulaVariacao.textContent = anterior === 0 ? "Sem base" : formatoVariacao.format(diferenca / Math.abs(anterior));
-            celulaVariacao.dataset.tendencia = anterior === 0 ? "estavel" : tendencia;
+        if (!ordenado.length || total === 0) {
+            const li = document.createElement("li");
+            li.className = "metrica-sub";
+            li.textContent = textoVazio;
+            ul.appendChild(li);
+            return { total: 0, top3Pct: 0 };
         }
+
+        const top3Soma = ordenado.slice(0, 3).reduce((acc, [, val]) => acc + val, 0);
+        const top3Pct = total > 0 ? (top3Soma / total) * 100 : 0;
+
+        ordenado.slice(0, limite).forEach(([nome, qtd]) => {
+            const pct = total > 0 ? (qtd / total) * 100 : 0;
+            const li = document.createElement("li");
+            li.className = "item-ranking";
+            li.innerHTML = `
+                <div class="item-ranking-linha">
+                    <span class="item-ranking-nome" title="${nome}">${nome}</span>
+                    <span class="item-ranking-valor">${qtd.toLocaleString("pt-BR")} (${formatarPctBR(pct)})</span>
+                </div>
+                <div class="barra-progresso"><span style="width: ${Math.min(pct, 100)}%"></span></div>
+            `;
+            ul.appendChild(li);
+        });
+
+        return { total, top3Pct };
     }
 
-    function renderResumoExecutivo(totais, diasAtivos, porVendedor, semanaRecente, semanaAnterior) {
-        const metaBruta = parseFloat(document.getElementById("metaSaldoInput").value);
-        const metaSaldo = Number.isFinite(metaBruta) && metaBruta >= 0 ? metaBruta : 0;
-        const pctMeta = metaSaldo > 0 ? (totais.saldo / metaSaldo) * 100 : 0;
-        const faltamMeta = metaSaldo - totais.saldo;
+    function renderDiagnosticoCancelamentos(porMotivo, porServico, porUsuarioCancel) {
+        const resMotivos = renderListaRanking("listaMotivosCancelamento", porMotivo, 6);
+        renderListaRanking("listaServicosCancelamento", porServico, 5);
+        renderListaRanking("listaUsuariosCancelamento", porUsuarioCancel, 5);
 
-        const hoje = new Date();
-        const ultimoDiaMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
-        const diasRestantesMes = Math.max(ultimoDiaMes - hoje.getDate() + 1, 1);
-        const ritmoNecessario = faltamMeta > 0 ? faltamMeta / diasRestantesMes : 0;
+        const badge = document.getElementById("badgeParetoCancelamento");
+        badge.textContent = resMotivos.total > 0
+            ? `Top 3 motivos concentram ${formatarPctBR(resMotivos.top3Pct)} das perdas`
+            : "Sem cancelamentos no período";
+    }
 
-        const dias = Math.max(diasAtivos, 1);
-        const saldoDiario = totais.saldo / dias;
-        const projecaoSaldo30 = Math.round(saldoDiario * 30);
-
-        const pctFil = totais.clientesNovos > 0 ? (totais.filiacoes / totais.clientesNovos) * 100 : 0;
-        const pctRef = totais.clientesNovos > 0 ? (totais.refiliacoes / totais.clientesNovos) * 100 : 0;
-        const pctEvasao = totais.clientesNovos > 0 ? (totais.desfiliados / totais.clientesNovos) * 100 : 0;
-        const pctRetencaoLiquida = totais.clientesNovos > 0 ? (totais.saldo / totais.clientesNovos) * 100 : 0;
-
-        const ranking = Object.entries(porVendedor).sort((a, b) => b[1] - a[1]);
-        const top1 = ranking.length ? ranking[0][0] : "—";
-        const top1Valor = ranking.length ? ranking[0][1] : 0;
-        const somaRanking = ranking.reduce((acc, [, val]) => acc + val, 0);
-        const pctDestaque = somaRanking > 0 ? (top1Valor / somaRanking) * 100 : 0;
-
-        const diffSaldoSemanal = semanaRecente.saldo - semanaAnterior.saldo;
-        const pctVarSemanal = semanaAnterior.saldo !== 0
-            ? (diffSaldoSemanal / Math.abs(semanaAnterior.saldo)) * 100
-            : null;
-
-        let tendenciaTexto = "saldo semanal estável (0,0%)";
-        if (diffSaldoSemanal > 0) {
-            const pctStr = pctVarSemanal !== null ? ` (${formatarPctBR(pctVarSemanal, true)})` : "";
+    function renderComparativo(semanaRecente, semanaAnterior, dataReferencia) {
+        const formatarPeriodo = (inicio, fim) =>
+            `${formatoDiaComparativo.format(deslocarDia(dataReferencia, inicio))} a ${formatoDiaComparativo.format(deslocarDia(dataReferencia, fim))}`; document.getElementById("comparativoDiasRecentes").textContent = formatarPeriodo(-6, 0); document.getElementById("comparativoDiasAnteriores").textContent = formatarPeriodo(-13, -7);  for (const [indicador, id] of Object.entries(linhasComparativo)) { const recente = semanaRecente[indicador]; const anterior = semanaAnterior[indicador]; const diferenca = recente - anterior; const tendencia = diferenca > 0 ? "alta" : diferenca < 0 ? "queda" : "estavel"; const [, celulaRecente, celulaAnterior, celulaDiferenca, celulaVariacao] = document.getElementById(id).cells;  celulaRecente.textContent = recente.toLocaleString("pt-BR"); celulaAnterior.textContent = anterior.toLocaleString("pt-BR"); celulaDiferenca.textContent = formatoDiferenca.format(diferenca); celulaDiferenca.dataset.tendencia = tendencia; celulaVariacao.textContent = anterior === 0 ? "Sem base" : formatoVariacao.format(diferenca / Math.abs(anterior)); celulaVariacao.dataset.tendencia = anterior === 0 ? "estavel" : tendencia; } }  function renderResumoExecutivo(totais, diasAtivos, porVendedor, semanaRecente, semanaAnterior) { const metaBruta = parseFloat(document.getElementById("metaSaldoInput").value); const metaSaldo = Number.isFinite(metaBruta) && metaBruta >= 0 ? metaBruta : 0; const pctMeta = metaSaldo > 0 ? (totais.saldo / metaSaldo) * 100 : 0; const faltamMeta = metaSaldo - totais.saldo;  const hoje = new Date(); const ultimoDiaMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate(); const diasRestantesMes = Math.max(ultimoDiaMes - hoje.getDate() + 1, 1); const ritmoNecessario = faltamMeta > 0 ? faltamMeta / diasRestantesMes : 0;  const dias = Math.max(diasAtivos, 1); const saldoDiario = totais.saldo / dias; const projecaoSaldo30 = Math.round(saldoDiario * 30);  const pctFil = totais.clientesNovos > 0 ? (totais.filiacoes / totais.clientesNovos) * 100 : 0; const pctRef = totais.clientesNovos > 0 ? (totais.refiliacoes / totais.clientesNovos) * 100 : 0; const pctEvasao = totais.clientesNovos > 0 ? (totais.desfiliados / totais.clientesNovos) * 100 : 0; const pctRetencaoLiquida = totais.clientesNovos > 0 ? (totais.saldo / totais.clientesNovos) * 100 : 0;  const ranking = Object.entries(porVendedor).sort((a, b) => b[1] - a[1]); const top1 = ranking.length ? ranking[0][0] : "—"; const top1Valor = ranking.length ? ranking[0][1] : 0; const somaRanking = ranking.reduce((acc, [, val]) => acc + val, 0); const pctDestaque = somaRanking > 0 ? (top1Valor / somaRanking) * 100 : 0;  const diffSaldoSemanal = semanaRecente.saldo - semanaAnterior.saldo; const pctVarSemanal = semanaAnterior.saldo !== 0 ? (diffSaldoSemanal / Math.abs(semanaAnterior.saldo)) * 100 : null;  let tendenciaTexto = "saldo semanal estável (0,0\%)"; if (diffSaldoSemanal > 0) { const pctStr = pctVarSemanal !== null ? ` (${formatarPctBR(pctVarSemanal, true)})` : "";
             tendenciaTexto = `melhora de +${diffSaldoSemanal.toLocaleString("pt-BR")}${pctStr} no saldo líquido frente à semana anterior`;
         } else if (diffSaldoSemanal < 0) {
             const pctStr = pctVarSemanal !== null ? ` (${formatarPctBR(pctVarSemanal, true)})` : "";
@@ -1414,30 +1398,19 @@
 
         const sinalSaldo = totais.saldo > 0 ? "+" : "";
         document.getElementById("textoResumoExecutivo").textContent =
-            `No recorte atual somamos ${totais.clientesNovos.toLocaleString("pt-BR")} clientes novos (${totais.filiacoes.toLocaleString("pt-BR")} filiações [${formatarPctBR(pctFil)}] e ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações [${formatarPctBR(pctRef)}]) contra ${totais.desfiliados.toLocaleString("pt-BR")} desfiliados (${formatarPctBR(pctEvasao)} vs. novos), gerando saldo líquido de ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} (${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida; ${formatarPctBR(pctMeta)} da meta de ${metaSaldo.toLocaleString("pt-BR")}) e ${tendenciaTexto}.`;
-
-        document.getElementById("badgeExecutivoPct").textContent =
-            `Retenção: ${formatarPctBR(pctRetencaoLiquida, true)} • Evasão: ${formatarPctBR(pctEvasao)} • Meta: ${formatarPctBR(pctMeta)}`;
+            `No recorte atual somamos ${totais.clientesNovos.toLocaleString("pt-BR")} clientes novos (${totais.filiacoes.toLocaleString("pt-BR")} filiações [${formatarPctBR(pctFil)}] e ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações [${formatarPctBR(pctRef)}]) contra ${totais.desfiliados.toLocaleString("pt-BR")} desfiliados (${formatarPctBR(pctEvasao)} vs. novos), gerando saldo líquido de ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} (${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida; ${formatarPctBR(pctMeta)} da meta de${metaSaldo.toLocaleString("pt-BR")}) e ${tendenciaTexto}.`;  document.getElementById("badgeExecutivoPct").textContent = `Retenção: ${formatarPctBR(pctRetencaoLiquida, true)} • Evasão: ${formatarPctBR(pctEvasao)} • Meta: ${formatarPctBR(pctMeta)}`;
 
         document.getElementById("execPctRetencaoEvasao").textContent =
             `${formatarPctBR(pctRetencaoLiquida, true)} ret. / ${formatarPctBR(pctEvasao)} evas.`;
         document.getElementById("execDetalheRetencao").textContent =
-            `Saldo ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} sobre ${totais.clientesNovos.toLocaleString("pt-BR")} novos`;
-
-        document.getElementById("execMetaPct").textContent = formatarPctBR(pctMeta);
-        document.getElementById("execMetaDetalhe").textContent = faltamMeta > 0
-            ? `Faltam ${Math.ceil(faltamMeta).toLocaleString("pt-BR")} para atingir ${metaSaldo.toLocaleString("pt-BR")}`
+            `Saldo ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} sobre ${totais.clientesNovos.toLocaleString("pt-BR")} novos`;  document.getElementById("execMetaPct").textContent = formatarPctBR(pctMeta); document.getElementById("execMetaDetalhe").textContent = faltamMeta > 0 ? `Faltam ${Math.ceil(faltamMeta).toLocaleString("pt-BR")} para atingir ${metaSaldo.toLocaleString("pt-BR")}`
             : `Meta superada em +${Math.abs(Math.round(faltamMeta)).toLocaleString("pt-BR")}`;
 
         document.getElementById("execRitmoNecessario").textContent =
-            faltamMeta > 0 ? `${ritmoNecessario.toFixed(1).replace(".", ",")} / dia` : "Meta batida";
-        document.getElementById("execDiasRestantesMes").textContent =
-            `${diasRestantesMes} dia(s) restante(s) no mês atual`;
+            faltamMeta > 0 ? `${ritmoNecessario.toFixed(1).replace(".", ",")} / dia` : "Meta batida"; document.getElementById("execDiasRestantesMes").textContent = `${diasRestantesMes} dia(s) restante(s) no mês atual`;
 
         document.getElementById("execMediaDiaria").textContent =
-            `${saldoDiario >= 0 ? "+" : ""}${saldoDiario.toFixed(1).replace(".", ",")} / dia`;
-        document.getElementById("execDiasAtivos").textContent =
-            `${diasAtivos.toLocaleString("pt-BR")} dia(s) com registro no período`;
+            `${saldoDiario >= 0 ? "+" : ""}${saldoDiario.toFixed(1).replace(".", ",")} / dia`; document.getElementById("execDiasAtivos").textContent = `${diasAtivos.toLocaleString("pt-BR")} dia(s) com registro no período`;
 
         document.getElementById("execProjecao30").textContent =
             `${projecaoSaldo30 >= 0 ? "+" : ""}${projecaoSaldo30.toLocaleString("pt-BR")} un.`;
@@ -1445,18 +1418,14 @@
             `Equivalente a ${formatarPctBR(pctRetencaoLiquida, true)} sobre novos`;
 
         document.getElementById("execTaxaFiliacao").textContent =
-            `${formatarPctBR(pctFil)} / ${formatarPctBR(pctRef)}`;
+            `${formatarPctBR(pctFil)} /${formatarPctBR(pctRef)}`;
         document.getElementById("execContagemTipos").textContent =
             `${totais.filiacoes.toLocaleString("pt-BR")} fil. • ${totais.refiliacoes.toLocaleString("pt-BR")} refil.`;
 
         document.getElementById("execVarSemanal").textContent =
             pctVarSemanal === null ? "Sem base" : formatarPctBR(pctVarSemanal, true);
         document.getElementById("execVarSemanalDetalhe").textContent =
-            `Dif.: ${formatoDiferenca.format(diffSaldoSemanal)} (${semanaRecente.saldo.toLocaleString("pt-BR")} vs. ${semanaAnterior.saldo.toLocaleString("pt-BR")})`;
-
-        document.getElementById("execDestaque").textContent = top1;
-        document.getElementById("execDestaquePct").textContent =
-            ranking.length ? `${formatarPctBR(pctDestaque)} do total do ranking` : "Sem dados no período";
+            `Dif.: ${formatoDiferenca.format(diffSaldoSemanal)} (${semanaRecente.saldo.toLocaleString("pt-BR")} vs. ${semanaAnterior.saldo.toLocaleString("pt-BR")})`;  document.getElementById("execDestaque").textContent = top1; document.getElementById("execDestaquePct").textContent = ranking.length ? `${formatarPctBR(pctDestaque)} do total comercial` : "Sem dados comerciais";
     }
 
     function renderGraficoSaldoComparativo(seriePorDia) {
@@ -1534,6 +1503,9 @@
         let linhasSemDataNoFiltro = 0;
         const porVendedor = {};
         const porTipo = {};
+        const porMotivoCancel = {};
+        const porServicoCancel = {};
+        const porUsuarioCancel = {};
         const agrupadoPeriodo = {};
         const filtrados = [];
         const diasComRegistro = new Set();
@@ -1546,8 +1518,7 @@
 
             if (crossFilterAtivo) {
                 if (crossFilterAtivo.tipo === "vendedor") {
-                    const chaveVendItem = item._vendedor || item._setor || item._aba;
-                    if (chaveVendItem !== crossFilterAtivo.valor) return;
+                    if (item._vendedor !== crossFilterAtivo.valor) return;
                 } else if (crossFilterAtivo.tipo === "tipoVenda") {
                     const chaveTipoItem = item._tipo || "Outros";
                     if (chaveTipoItem !== crossFilterAtivo.valor) return;
@@ -1591,6 +1562,14 @@
             }
             if (qtdDesfiliadosItem > 0) {
                 totais.desfiliados += qtdDesfiliadosItem;
+                if (forcarCancel) {
+                    const m = item._motivoCancelamento || "Sem motivo informado";
+                    const s = item._tipoServicoCancelamento || "Não informado";
+                    const u = item._usuarioCancelamento || "Não informado";
+                    porMotivoCancel[m] = (porMotivoCancel[m] || 0) + qtdDesfiliadosItem;
+                    porServicoCancel[s] = (porServicoCancel[s] || 0) + qtdDesfiliadosItem;
+                    porUsuarioCancel[u] = (porUsuarioCancel[u] || 0) + qtdDesfiliadosItem;
+                }
             }
             totais.saldo = totais.clientesNovos - totais.desfiliados;
             totalValor += item._valor;
@@ -1600,233 +1579,12 @@
 
             if (timestamp !== null) {
                 const dt = new Date(timestamp);
-                const diaKey = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-                diasComRegistro.add(diaKey);
-                chavePeriodo = formatoDiaComparativo.format(timestamp);
-                ordemPeriodo = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
-            }
-
-            if (!agrupadoPeriodo[chavePeriodo]) {
-                agrupadoPeriodo[chavePeriodo] = {
-                    rotulo: chavePeriodo,
-                    ordem: ordemPeriodo,
-                    clientesNovos: 0,
-                    desfiliados: 0,
-                    saldo: 0
-                };
-            }
-            agrupadoPeriodo[chavePeriodo].clientesNovos += qtdEntradasItem;
-            agrupadoPeriodo[chavePeriodo].desfiliados += qtdDesfiliadosItem;
-            agrupadoPeriodo[chavePeriodo].saldo =
-                agrupadoPeriodo[chavePeriodo].clientesNovos - agrupadoPeriodo[chavePeriodo].desfiliados;
-
-            const chaveVend = item._vendedor || item._setor || item._aba;
-            const met = item._valor > 0 ? item._valor : (qtdEntradasItem > 0 ? qtdEntradasItem : qtdDesfiliadosItem);
-            porVendedor[chaveVend] = (porVendedor[chaveVend] || 0) + met;
-
-            const chaveTipo = item._tipo || (forcarCancel ? "Cancelamento" : "Outros");
-            const qtdTipo = qtdEntradasItem > 0 ? qtdEntradasItem : qtdDesfiliadosItem;
-            porTipo[chaveTipo] = (porTipo[chaveTipo] || 0) + qtdTipo;
-        });
-
-        ultimosFiltrados = filtrados;
-
-        const taxaEvasao = totais.clientesNovos > 0
-            ? (totais.desfiliados / totais.clientesNovos) * 100
-            : 0;
-        const pctFil = totais.clientesNovos > 0
-            ? (totais.filiacoes / totais.clientesNovos) * 100
-            : 0;
-        const pctRef = totais.clientesNovos > 0
-            ? (totais.refiliacoes / totais.clientesNovos) * 100
-            : 0;
-        const pctRetencaoLiquida = totais.clientesNovos > 0
-            ? (totais.saldo / totais.clientesNovos) * 100
-            : 0;
-
-        document.getElementById("kpiClientesNovos").innerText = totais.clientesNovos.toLocaleString("pt-BR");
-        document.getElementById("kpiDetalheNovos").innerText =
-            `${totais.filiacoes.toLocaleString("pt-BR")} filiações (${formatarPctBR(pctFil)}) • ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações (${formatarPctBR(pctRef)})`;
-
-        document.getElementById("kpiDesfiliados").innerText = totais.desfiliados.toLocaleString("pt-BR");
-        document.getElementById("kpiTaxaEvasao").innerText = `${formatarPctBR(taxaEvasao)} vs. clientes novos`;
+                const diaKey = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; diasComRegistro.add(diaKey); chavePeriodo = formatoDiaComparativo.format(timestamp); ordemPeriodo = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime(); }  if (!agrupadoPeriodo[chavePeriodo]) { agrupadoPeriodo[chavePeriodo] = { rotulo: chavePeriodo, ordem: ordemPeriodo, clientesNovos: 0, desfiliados: 0, saldo: 0 }; } agrupadoPeriodo[chavePeriodo].clientesNovos += qtdEntradasItem; agrupadoPeriodo[chavePeriodo].desfiliados += qtdDesfiliadosItem; agrupadoPeriodo[chavePeriodo].saldo = agrupadoPeriodo[chavePeriodo].clientesNovos - agrupadoPeriodo[chavePeriodo].desfiliados;  // Apenas registros comerciais entram no ranking de vendedores (exclui setor de cancelamento) if (!forcarCancel && item._vendedor) { const met = item._valor > 0 ? item._valor : qtdEntradasItem; porVendedor[item._vendedor] = (porVendedor[item._vendedor] \vert{}\vert{} 0) + met; }  const chaveTipo = item._tipo \vert{}\vert{} (forcarCancel ? "Cancelamento" : "Outros"); const qtdTipo = qtdEntradasItem > 0 ? qtdEntradasItem : qtdDesfiliadosItem; porTipo[chaveTipo] = (porTipo[chaveTipo] \vert{}\vert{} 0) + qtdTipo; });  ultimosFiltrados = filtrados;  const taxaEvasao = totais.clientesNovos > 0 ? (totais.desfiliados / totais.clientesNovos) * 100 : 0; const pctFil = totais.clientesNovos > 0 ? (totais.filiacoes / totais.clientesNovos) * 100 : 0; const pctRef = totais.clientesNovos > 0 ? (totais.refiliacoes / totais.clientesNovos) * 100 : 0; const pctRetencaoLiquida = totais.clientesNovos > 0 ? (totais.saldo / totais.clientesNovos) * 100 : 0;  document.getElementById("kpiClientesNovos").innerText = totais.clientesNovos.toLocaleString("pt-BR"); document.getElementById("kpiDetalheNovos").innerText = `${totais.filiacoes.toLocaleString("pt-BR")} filiações (${formatarPctBR(pctFil)}) •${totais.refiliacoes.toLocaleString("pt-BR")} refiliações (${formatarPctBR(pctRef)})`;  document.getElementById("kpiDesfiliados").innerText = totais.desfiliados.toLocaleString("pt-BR"); document.getElementById("kpiTaxaEvasao").innerText = `${formatarPctBR(taxaEvasao)} vs. clientes novos`;
 
         const kpiSaldoEl = document.getElementById("kpiSaldo");
         const cardSaldoEl = document.getElementById("cardSaldo");
         const sinalSaldo = totais.saldo > 0 ? "+" : "";
-        kpiSaldoEl.innerText = `${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")}`;
-        document.getElementById("kpiDetalheSaldo").innerText =
-            `${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida sobre novos`;
+        kpiSaldoEl.innerText = `${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")}`; document.getElementById("kpiDetalheSaldo").innerText = `${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida sobre novos`;
 
         const saldoNegativo = totais.saldo < 0;
-        kpiSaldoEl.className = `kpi-valor ${saldoNegativo ? "valor-negativo" : "valor-positivo"}`;
-        cardSaldoEl.className = `kpi ${saldoNegativo ? "kpi--saldo-negativo" : "kpi--saldo-positivo"}`;
-
-        document.getElementById("kpiValor").innerText = totalValor.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-        const avisoSemData = linhasSemDataNoFiltro > 0
-            ? ` • ${linhasSemDataNoFiltro.toLocaleString("pt-BR")} sem data ignorada(s)`
-            : "";
-        document.getElementById("kpiRegistrosTotal").innerText =
-            `${filtrados.length.toLocaleString("pt-BR")} linhas filtradas${avisoSemData}`;
-
-        const serieOrdenada = Object.values(agrupadoPeriodo)
-            .sort((a, b) => a.ordem - b.ordem)
-            .slice(-30);
-
-        renderResumoExecutivo(totais, diasComRegistro.size, porVendedor, semanaRecente, semanaAnterior);
-        renderComparativo(semanaRecente, semanaAnterior, dataReferencia);
-        renderGraficoSaldoComparativo(serieOrdenada);
-        renderBarras(porVendedor, totalValor > 0 ? "Valor (R$)" : "Quantidade");
-        renderRosca(porTipo);
-        renderTabela(filtrados);
-    }
-
-    function renderBarras(mapa, rotulo) {
-        const ctx = document.getElementById("graficoBarras").getContext("2d");
-        if (chartBarras) chartBarras.destroy();
-        const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 12);
-        const totalBarras = top.reduce((acc, [, v]) => acc + v, 0);
-
-        const coresBarras = top.map(([nome]) => {
-            if (crossFilterAtivo && crossFilterAtivo.tipo === "vendedor") {
-                return crossFilterAtivo.valor === nome ? "#34d399" : "rgba(16, 185, 129, 0.25)";
-            }
-            return "#10b981";
-        });
-
-        chartBarras = new Chart(ctx, {
-            type: "bar",
-            data: {
-                labels: top.map(x => x[0]),
-                datasets: [{
-                    label: rotulo,
-                    data: top.map(x => x[1]),
-                    backgroundColor: coresBarras,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                onClick: (_event, elementos) => {
-                    if (!elementos.length) return;
-                    const idx = elementos[0].index;
-                    aplicarCrossFilter("vendedor", top[idx][0]);
-                },
-                onHover: (event, elementos) => {
-                    if (event.native?.target) {
-                        event.native.target.style.cursor = elementos.length ? "pointer" : "default";
-                    }
-                },
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: context => {
-                                const val = Number(context.raw || 0);
-                                const pct = totalBarras > 0 ? formatarPctBR((val / totalBarras) * 100) : "0,0%";
-                                const valFmt = rotulo.includes("R$")
-                                    ? val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-                                    : val.toLocaleString("pt-BR");
-                                return `${rotulo}: ${valFmt} (${pct})`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: { beginAtZero: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
-                    x: { ticks: { color: "#cbd5e1" }, grid: { display: false } }
-                }
-            }
-        });
-    }
-
-    function renderRosca(mapa) {
-        const ctx = document.getElementById("graficoRosca").getContext("2d");
-        if (chartRosca) chartRosca.destroy();
-        const entries = Object.entries(mapa);
-        const totalRosca = entries.reduce((acc, [, v]) => acc + v, 0);
-        const coresPadrao = ["#10b981", "#3b82f6", "#f59e0b", "#f43f5e", "#8b5cf6", "#06b6d4"];
-
-        const coresFatia = entries.map(([nome], i) => {
-            const base = coresPadrao[i % coresPadrao.length];
-            if (crossFilterAtivo && crossFilterAtivo.tipo === "tipoVenda" && crossFilterAtivo.valor !== nome) {
-                return base + "40";
-            }
-            return base;
-        });
-
-        chartRosca = new Chart(ctx, {
-            type: "doughnut",
-            data: {
-                labels: entries.map(([nome, val]) => {
-                    const pct = totalRosca > 0 ? formatarPctBR((val / totalRosca) * 100) : "0,0%";
-                    return `${nome} (${pct})`;
-                }),
-                datasets: [{
-                    data: entries.map(x => x[1]),
-                    backgroundColor: coresFatia
-                }]
-            },
-            options: {
-                responsive: true,
-                onClick: (_event, elementos) => {
-                    if (!elementos.length) return;
-                    const idx = elementos[0].index;
-                    aplicarCrossFilter("tipoVenda", entries[idx][0]);
-                },
-                onHover: (event, elementos) => {
-                    if (event.native?.target) {
-                        event.native.target.style.cursor = elementos.length ? "pointer" : "default";
-                    }
-                },
-                plugins: {
-                    legend: { position: "bottom", labels: { color: "#cbd5e1" } },
-                    tooltip: {
-                        callbacks: {
-                            label: context => {
-                                const val = Number(context.raw || 0);
-                                const pct = totalRosca > 0 ? formatarPctBR((val / totalRosca) * 100) : "0,0%";
-                                return `${context.label.replace(/\s*\([^)]*\)$/, "")}: ${val.toLocaleString("pt-BR")} (${pct})`;
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
-
-    function renderTabela(linhas) {
-        const thead = document.querySelector("#tabelaRegistros thead");
-        const tbody = document.querySelector("#tabelaRegistros tbody");
-        thead.innerHTML = "";
-        tbody.innerHTML = "";
-        if (!linhas.length) return;
-
-        const colsVisiveis = ["_aba", ...Object.keys(linhas[0]).filter(k => !k.startsWith("_")).slice(0, 9)];
-        const trH = document.createElement("tr");
-        colsVisiveis.forEach(c => {
-            const th = document.createElement("th");
-            th.innerText = c === "_aba" ? "Aba" : c;
-            trH.appendChild(th);
-        });
-        thead.appendChild(trH);
-
-        linhas.slice(0, 100).forEach(item => {
-            const tr = document.createElement("tr");
-            colsVisiveis.forEach(c => {
-                const td = document.createElement("td");
-                td.innerText = item[c] || "";
-                tr.appendChild(td);
-            });
-            tbody.appendChild(tr);
-        });
-    }
-
-    aplicarPrefsIniciais();
-    iniciar();
-</script>
-</body>
-</html>
+        kpiSaldoEl.className = `kpi-valor ${saldoNegativo ? "valor-negativo" : "valor-positivo"}`; cardSaldoEl.className = `kpi ${saldoNegativo
