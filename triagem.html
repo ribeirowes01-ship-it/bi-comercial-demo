@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de TODOS • Atendimento Rápido</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-2: #273549;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #10b981;
+            --border: rgba(148, 163, 184, 0.18);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+            color: var(--text);
+            padding: 24px 16px 48px;
+        }
+
+        .card {
+            max-width: 580px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .marca-topo {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 { margin: 0 0 6px; font-size: 21px; }
+
+        .sub {
+            margin: 0 0 16px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .beneficios-box {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .beneficios-titulo {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #cbd5e1;
+            margin: 0 0 8px;
+        }
+
+        .beneficios-lista {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px 12px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+
+        .beneficios-lista li::before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+
+        input, select {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: var(--accent); }
+
+        .btn {
+            width: 100%;
+            margin-top: 8px;
+            background: var(--accent);
+            color: #052e16;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: #34d399; }
+
+        .btn-wpp {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            margin-top: 12px;
+            background: #22c55e;
+            color: #052e16;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .resultado {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+        }
+
+        .resultado[hidden] { display: none; }
+
+        .titulo-ok {
+            font-size: 15px;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin: 0 0 6px;
+        }
+
+        .msg-status {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <span class="marca-topo">Cartão de TODOS</span>
+    <h1>Atendimento Rápido • Cartão de TODOS</h1>
+    <p class="sub">Veja os benefícios do Cartão de TODOS e preencha os campos em 20 segundos para iniciar seu atendimento no WhatsApp.</p>
+
+    <div class="beneficios-box">
+        <p class="beneficios-titulo">O que você encontra no Cartão de TODOS</p>
+        <ul class="beneficios-lista">
+            <li>Consultas médicas e odontológicas a preços acessíveis</li>
+            <li>Descontos em exames e farmácias parceiras</li>
+            <li>Cobertura extensível para dependentes</li>
+            <li>Vantagens e parcerias no dia a dia</li>
+        </ul>
+    </div>
+
+    <form id="formTriagem">
+        <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" required placeholder="Ex.: Lucas Almeida">
+        </div>
+
+        <div class="campo">
+            <label for="whatsapp">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="whatsapp" required placeholder="Ex.: (11) 98888-7777">
+        </div>
+
+        <div class="campo">
+            <label for="origem">Por onde você conheceu o Cartão de TODOS?</label>
+            <select id="origem" required>
+                <option value="">Selecione...</option>
+                <option value="Indicação">Indicação de amigo/familiar</option>
+                <option value="WhatsApp / Rede Social">WhatsApp / Instagram / Facebook</option>
+                <option value="Anúncio / Campanha">Anúncio / Promoção</option>
+                <option value="Busca / Outro">Busca / Outro canal</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="financeiro">A mensalidade cabe com tranquilidade no seu orçamento mensal?</label>
+            <select id="financeiro" required>
+                <option value="">Selecione...</option>
+                <option value="Cabe com folga">Sim, cabe com tranquilidade no orçamento</option>
+                <option value="Vai apertar um pouco">Talvez aperte um pouco, preciso avaliar</option>
+                <option value="Sem orçamento agora">No momento o orçamento está bem apertado</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="uso">Você já tem onde utilizar no dia a dia / na sua região?</label>
+            <select id="uso" required>
+                <option value="">Selecione...</option>
+                <option value="Uso frequente / já identificado">Sim, vou usar com frequência e já sei onde</option>
+                <option value="Quero conhecer as opções">Quero conhecer onde atende na minha região</option>
+                <option value="Só curiosidade">Ainda não sei se vou usar</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="urgencia">Quando você pretende começar?</label>
+            <select id="urgencia" required>
+                <option value="">Selecione...</option>
+                <option value="Imediata">Hoje / Esta semana</option>
+                <option value="Este mês">Ainda este mês</option>
+                <option value="Sem pressa">Apenas pesquisando para o futuro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="perfil">Você está contratando para você ou para a família?</label>
+            <select id="perfil" required>
+                <option value="">Selecione...</option>
+                <option value="Titular / Família">Para mim e/ou minha família</option>
+                <option value="Terceiro / Pesquisa">Estou apenas cotando para outra pessoa</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn" id="btnEnviar">Continuar para o WhatsApp</button>
+    </form>
+
+    <div class="resultado" id="boxResultado" hidden>
+        <p class="titulo-ok">Tudo certo, <span id="nomeConfirmacao"></span>!</p>
+        <div class="sub" style="margin-bottom: 0;">Clique no botão abaixo para iniciar sua conversa sobre o Cartão de TODOS no WhatsApp.</div>
+        <a id="linkWhatsApp" class="btn-wpp" target="_blank" rel="noopener noreferrer">Iniciar conversa no WhatsApp</a>
+        <p class="msg-status" id="statusEnvio"></p>
+    </div>
+</div>
+
+<script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3HS07hck4qVLZtYw7qfUep5weMZLmNHmxthMebcCM4C-oVuqGc0ZcVAqWM6DRATid/exec";
+    const WHATSAPP_DESTINO = "5511976895925";
+
+    function calcularQualificacao(d) {
+        let score = 0;
+
+        if (d.financeiro === "Cabe com folga") score += 35;
+        else if (d.financeiro === "Vai apertar um pouco") score += 15;
+
+        if (d.uso === "Uso frequente / já identificado") score += 25;
+        else if (d.uso === "Quero conhecer as opções") score += 15;
+        else score += 5;
+
+        if (d.urgencia === "Imediata") score += 20;
+        else if (d.urgencia === "Este mês") score += 10;
+
+        if (d.origem === "Indicação") score += 10;
+        else if (d.origem === "WhatsApp / Rede Social" || d.origem === "Anúncio / Campanha") score += 6;
+
+        if (d.perfil === "Titular / Família") score += 10;
+
+        let classificacao = "FRIO";
+        if (score >= 70) classificacao = "QUENTE";
+        else if (score >= 40) classificacao = "MORNO";
+
+        return { score, classificacao };
+    }
+
+    document.getElementById("formTriagem").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const btn = document.getElementById("btnEnviar");
+        const statusEl = document.getElementById("statusEnvio");
+        const boxResultado = document.getElementById("boxResultado");
+
+        btn.disabled = true;
+        btn.textContent = "Preparando atendimento...";
+
+        try {
+            const dados = {
+                nome: document.getElementById("nome").value.trim(),
+                whatsapp: document.getElementById("whatsapp").value.trim(),
+                origem: document.getElementById("origem").value,
+                financeiro: document.getElementById("financeiro").value,
+                uso: document.getElementById("uso").value,
+                urgencia: document.getElementById("urgencia").value,
+                perfil: document.getElementById("perfil").value
+            };
+
+            const aval = calcularQualificacao(dados);
+            const resumo = `Origem: ${dados.origem} | Orçamento: ${dados.financeiro} | Uso: ${dados.uso} | Urgência: ${dados.urgencia}`;
+
+            const payload = {
+                ...dados,
+                score: aval.score,
+                classificacao: aval.classificacao,
+                resumo
+            };
+
+            const primeiroNome = dados.nome.split(" ")[0] || dados.nome;
+            document.getElementById("nomeConfirmacao").textContent = primeiroNome;
+
+            const msgWpp = encodeURIComponent(
+                `Olá, tudo bem? Me chamo ${dados.nome}. Acabei de preencher o formulário no site e gostaria de saber mais informações sobre o Cartão de TODOS e as condições para adesão.`
+            );
+            document.getElementById("linkWhatsApp").href = `https://wa.me/${WHATSAPP_DESTINO}?text=${msgWpp}`;
+
+            boxResultado.hidden = false;
+            statusEl.textContent = "";
+
+            await fetch(APPS_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+        } catch (e) {
+            boxResultado.hidden = false;
+            statusEl.textContent = "Não foi possível registrar automaticamente, mas você já pode chamar no WhatsApp acima.";
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Continuar para o WhatsApp";
+        }
+    });
+</script>
+</body>
+</html>
