@@ -29,10 +29,7 @@
             padding: 24px 16px 48px;
         }
 
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1180px; margin: 0 auto; }
 
         .topbar {
             background: var(--surface);
@@ -47,17 +44,8 @@
             margin-bottom: 18px;
         }
 
-        .topbar h1 {
-            margin: 0;
-            font-size: 20px;
-            letter-spacing: 0.4px;
-        }
-
-        .topbar-sub {
-            margin: 4px 0 0;
-            font-size: 12px;
-            color: var(--muted);
-        }
+        .topbar h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
+        .topbar-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
 
         .topbar-acoes {
             display: flex;
@@ -127,10 +115,7 @@
             font-size: 13px;
         }
 
-        .btn-secundario:hover {
-            border-color: var(--accent);
-            color: #a7f3d0;
-        }
+        .btn-secundario:hover { border-color: var(--accent); color: #a7f3d0; }
 
         .filtros-wrapper {
             background: var(--surface);
@@ -175,10 +160,7 @@
             cursor: pointer;
         }
 
-        .btn-atalho:hover {
-            border-color: var(--accent);
-            color: #a7f3d0;
-        }
+        .btn-atalho:hover { border-color: var(--accent); color: #a7f3d0; }
 
         .barra-crossfilter {
             margin-top: 12px;
@@ -192,11 +174,7 @@
         }
 
         .barra-crossfilter[hidden] { display: none; }
-
-        .crossfilter-info {
-            font-size: 13px;
-            color: #a7f3d0;
-        }
+        .crossfilter-info { font-size: 13px; color: #a7f3d0; }
 
         .btn-crossfilter {
             background: rgba(16, 185, 129, 0.14);
@@ -211,17 +189,8 @@
 
         .btn-crossfilter:hover { background: rgba(16, 185, 129, 0.25); }
 
-        .campo {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .campo label {
-            font-size: 12px;
-            color: var(--muted);
-            font-weight: 600;
-        }
+        .campo { display: flex; flex-direction: column; gap: 6px; }
+        .campo label { font-size: 12px; color: var(--muted); font-weight: 600; }
 
         select, input[type="date"], input[type="number"] {
             background: var(--surface-2);
@@ -284,17 +253,8 @@
             margin-bottom: 8px;
         }
 
-        .kpi-valor {
-            font-size: 28px;
-            font-weight: 800;
-        }
-
-        .kpi-sub {
-            margin-top: 6px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
+        .kpi-valor { font-size: 28px; font-weight: 800; }
+        .kpi-sub { margin-top: 6px; font-size: 12px; color: var(--muted); }
         .valor-positivo { color: #a7f3d0; }
         .valor-negativo { color: #fda4af; }
 
@@ -385,15 +345,8 @@
             letter-spacing: 0.04em;
         }
 
-        .metrica-mini strong {
-            font-size: 17px;
-            color: #f8fafc;
-        }
-
-        .metrica-sub {
-            font-size: 12px;
-            color: #94a3b8;
-        }
+        .metrica-mini strong { font-size: 17px; color: #f8fafc; }
+        .metrica-sub { font-size: 12px; color: #94a3b8; }
 
         .diagnostico-cancelamentos {
             margin-bottom: 20px;
@@ -458,12 +411,7 @@
             gap: 9px;
         }
 
-        .item-ranking {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 13px;
-        }
+        .item-ranking { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 
         .item-ranking-linha {
             display: flex;
@@ -479,11 +427,7 @@
             white-space: nowrap;
         }
 
-        .item-ranking-valor {
-            color: #fda4af;
-            font-weight: 700;
-            white-space: nowrap;
-        }
+        .item-ranking-valor { color: #fda4af; font-weight: 700; white-space: nowrap; }
 
         .barra-progresso {
             width: 100%;
@@ -529,17 +473,8 @@
         }
 
         .box-header h2 { margin: 0; }
-
-        .dica-clique {
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .box h2 {
-            margin: 0 0 14px;
-            font-size: 15px;
-            color: #e2e8f0;
-        }
+        .dica-clique { font-size: 11px; color: var(--muted); }
+        .box h2 { margin: 0 0 14px; font-size: 15px; color: #e2e8f0; }
 
         .comparativo {
             margin-bottom: 20px;
@@ -556,7 +491,6 @@
         }
 
         .comparativo .tabela-wrap { margin: 14px 0 10px; }
-
         .comparativo table { font-variant-numeric: tabular-nums; }
 
         .comparativo th,
@@ -581,10 +515,7 @@
         .comparativo [data-tendencia="alta"] { color: #a7f3d0; }
         .comparativo [data-tendencia="queda"] { color: #fda4af; }
 
-        .tabela-wrap {
-            overflow-x: auto;
-            max-height: 360px;
-        }
+        .tabela-wrap { overflow-x: auto; max-height: 360px; }
 
         table {
             width: 100%;
@@ -754,9 +685,14 @@
                 <small class="metrica-sub" id="execDiasAtivos">0 dia(s) com registro</small>
             </div>
             <div class="metrica-mini">
-                <span>Projeção saldo 30 dias</span>
-                <strong id="execProjecao30">0</strong>
-                <small class="metrica-sub" id="execProjecaoPct">Ritmo projetado no mês</small>
+                <span id="execProjecaoNovosTitulo">Projeção do mês — clientes novos (Equipe/Geral)</span>
+                <strong id="execProjecaoNovos">0</strong>
+                <small class="metrica-sub" id="execProjecaoNovosDetalhe">Realizado no mês até hoje</small>
+            </div>
+            <div class="metrica-mini">
+                <span id="execProjecaoSaldoTitulo">Projeção do mês — saldo líquido (Equipe/Geral)</span>
+                <strong id="execProjecaoSaldo">0</strong>
+                <small class="metrica-sub" id="execProjecaoSaldoDetalhe">Realizado no mês até hoje</small>
             </div>
             <div class="metrica-mini">
                 <span>Filiações vs. Refiliações</span>
@@ -1091,7 +1027,11 @@
 
             row._lider = formatarNomeExibicao(obterCampoPorChaves(row, ["lider", "supervisor", "gerente"]));
             row._setor = formatarNomeExibicao(obterCampoPorChaves(row, ["setor", "equipe", "unidade"]));
-            row._tipo = obterCampoPorChaves(row, ["tipo de venda", "tipo", "movimentacao"]);
+            // Classificação efetiva filiação/refiliação: usa "Tipo de venda" e,
+            // quando ela está em branco, cai para a coluna "Prospeccao"
+            // (FILIAÇÃO/REFILIAÇÃO). Sem isso, tudo contava como filiação.
+            row._prospeccao = obterCampoPorChaves(row, ["prospeccao", "prospecção", "tipo prospeccao"]);
+            row._tipo = obterCampoPorChaves(row, ["tipo de venda", "tipo", "movimentacao"]) || row._prospeccao;
             row._vendedor = formatarNomeExibicao(rawVendedor);
             row._motivoCancel = obterCampoPorChaves(row, ["motivo", "motivo cancelamento", "motivo do cancelamento", "observacao", "observacoes"]);
             row._servicoCancel = obterCampoPorChaves(row, ["tipo de servico", "servico", "plano", "produto", "tipo"]);
@@ -1353,6 +1293,53 @@
         return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias).getTime();
     }
 
+    // ---- Projeção de fechamento do mês ----
+    // Mês de referência: mês da Data Final selecionada, ou mês atual sem Data Final.
+    // Dias decorridos: até a Data Final, mas nunca além de hoje quando o mês é o
+    // atual (ex.: filtro "Este mês" põe a Data Final no dia 31, mas no dia 23 a
+    // média usa 23 dias). Mês já encerrado: dias decorridos = dias do mês e a
+    // projeção é o próprio realizado.
+    function infoProjecaoMes(tsFim, agora = Date.now()) {
+        const hoje = new Date(agora);
+        const ref = tsFim !== null && tsFim !== undefined ? new Date(tsFim) : hoje;
+        const ano = ref.getFullYear();
+        const mes = ref.getMonth();
+        const diasMes = new Date(ano, mes + 1, 0).getDate();
+        const inicioMes = new Date(ano, mes, 1).getTime();
+
+        let diasDecorridos;
+        if (ano > hoje.getFullYear() || (ano === hoje.getFullYear() && mes > hoje.getMonth())) {
+            diasDecorridos = 0; // mês futuro: nada decorrido ainda
+        } else if (ano === hoje.getFullYear() && mes === hoje.getMonth()) {
+            diasDecorridos = Math.min(ref.getDate(), hoje.getDate(), diasMes);
+        } else {
+            diasDecorridos = Math.min(ref.getDate(), diasMes);
+        }
+
+        const corte = diasDecorridos > 0
+            ? new Date(ano, mes, diasDecorridos, 23, 59, 59, 999).getTime()
+            : inicioMes - 1;
+
+        return { ano, mes, diasMes, diasDecorridos, inicioMes, corte };
+    }
+
+    // Projeção = (realizado / dias decorridos) × dias do mês, arredondada.
+    function projetarFechamentoMes(realizado, diasDecorridos, diasMes) {
+        if (diasDecorridos <= 0 || diasDecorridos >= diasMes) return realizado;
+        return Math.round((realizado / diasDecorridos) * diasMes);
+    }
+
+    // Quem a projeção representa: pessoa filtrada (filtro ou clique no gráfico),
+    // senão líder/setor filtrados, senão a equipe toda.
+    function rotuloEscopoProjecao(vendedor, lider, setor) {
+        if (crossFilterAtivo && crossFilterAtivo.tipo === "vendedor") return crossFilterAtivo.valor;
+        if (vendedor && vendedor !== "todos") return vendedor;
+        const partes = [];
+        if (lider && lider !== "todos") partes.push(lider);
+        if (setor && setor !== "todos") partes.push(setor);
+        return partes.length ? partes.join(" • ") : "Equipe/Geral";
+    }
+
     function renderRankingCancelamentos(elementId, mapa, totalCancelados) {
         const ul = document.getElementById(elementId);
         ul.innerHTML = "";
@@ -1416,10 +1403,9 @@
         }
     }
 
-    function renderResumoExecutivo(totais, diasAtivos, porVendedor, semanaRecente, semanaAnterior, dataReferencia) {
+    function renderResumoExecutivo(totais, diasAtivos, porVendedor, semanaRecente, semanaAnterior, dataReferencia, projecao) {
         const dias = Math.max(diasAtivos, 1);
         const saldoDiario = totais.saldo / dias;
-        const projecao30Saldo = Math.round(saldoDiario * 30);
 
         const pctFiliacao = totais.clientesNovos > 0 ? (totais.filiacoes / totais.clientesNovos) * 100 : 0;
         const pctRefiliacao = totais.clientesNovos > 0 ? (totais.refiliacoes / totais.clientesNovos) * 100 : 0;
@@ -1452,9 +1438,24 @@
             tendenciaTexto = `queda de ${diffSaldoSemanal.toLocaleString("pt-BR")} no saldo líquido nos últimos 7 dias`;
         }
 
+        // Projeção de fechamento do mês (clientes novos e saldo), do escopo
+        // filtrado: pessoa selecionada, líder/setor ou equipe toda.
+        const info = projecao.info;
+        const realizadoNovos = projecao.totais.clientesNovos;
+        const realizadoSaldo = projecao.totais.saldo;
+        const mediaNovosDia = info.diasDecorridos > 0 ? realizadoNovos / info.diasDecorridos : 0;
+        const mediaSaldoDia = info.diasDecorridos > 0 ? realizadoSaldo / info.diasDecorridos : 0;
+        const projNovos = projetarFechamentoMes(realizadoNovos, info.diasDecorridos, info.diasMes);
+        const projSaldo = projetarFechamentoMes(realizadoSaldo, info.diasDecorridos, info.diasMes);
+        const nomeMes = new Intl.DateTimeFormat("pt-BR", { month: "long" })
+            .format(new Date(info.ano, info.mes, 1));
+        const mesAno = `${nomeMes}/${info.ano}`;
+        const formatarMedia = v => `${v >= 0 ? "" : "-"}${Math.abs(v).toFixed(1).replace(".", ",")}`;
+
         const sinalSaldo = totais.saldo > 0 ? "+" : "";
         document.getElementById("textoResumoExecutivo").textContent =
-            `No recorte atual somam-se ${totais.clientesNovos.toLocaleString("pt-BR")} clientes novos (${totais.filiacoes.toLocaleString("pt-BR")} filiações / ${formatarPctBR(pctFiliacao)} e ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações / ${formatarPctBR(pctRefiliacao)}) contra ${totais.desfiliados.toLocaleString("pt-BR")} desfiliados (${formatarPctBR(pctEvasaoSobreNovos)} sobre novos), gerando saldo líquido de ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} (${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida) e ${tendenciaTexto}. A projeção de 30 dias no ritmo atual é de ${projecao30Saldo > 0 ? "+" : ""}${projecao30Saldo.toLocaleString("pt-BR")}.`;
+            `No recorte atual somam-se ${totais.clientesNovos.toLocaleString("pt-BR")} clientes novos (${totais.filiacoes.toLocaleString("pt-BR")} filiações / ${formatarPctBR(pctFiliacao)} e ${totais.refiliacoes.toLocaleString("pt-BR")} refiliações / ${formatarPctBR(pctRefiliacao)}) contra ${totais.desfiliados.toLocaleString("pt-BR")} desfiliados (${formatarPctBR(pctEvasaoSobreNovos)} sobre novos), gerando saldo líquido de ${sinalSaldo}${totais.saldo.toLocaleString("pt-BR")} (${formatarPctBR(pctRetencaoLiquida, true)} de retenção líquida) e ${tendenciaTexto}. ` +
+            `Projeção de fechamento de ${mesAno} (${projecao.escopo}): ${projNovos.toLocaleString("pt-BR")} clientes novos e saldo de ${projSaldo > 0 ? "+" : ""}${projSaldo.toLocaleString("pt-BR")}, a partir de ${realizadoNovos.toLocaleString("pt-BR")} novos em ${info.diasDecorridos} de ${info.diasMes} dias (média de ${formatarMedia(mediaNovosDia)}/dia).`;
 
         document.getElementById("badgeExecutivoPct").textContent =
             `Retenção: ${formatarPctBR(pctRetencaoLiquida, true)} • Evasão: ${formatarPctBR(pctEvasaoSobreNovos)}`;
@@ -1479,11 +1480,21 @@
             `${saldoDiario >= 0 ? "+" : ""}${saldoDiario.toFixed(1).replace(".", ",")} / dia`;
         document.getElementById("execDiasAtivos").textContent = `${diasAtivos.toLocaleString("pt-BR")} dia(s) com registro`;
 
-        document.getElementById("execProjecao30").textContent =
-            `${projecao30Saldo > 0 ? "+" : ""}${projecao30Saldo.toLocaleString("pt-BR")} un.`;
-        const pctProjMeta = metaSaldo > 0 ? (projecao30Saldo / metaSaldo) * 100 : null;
-        document.getElementById("execProjecaoPct").textContent =
-            pctProjMeta !== null ? `${formatarPctBR(pctProjMeta)} da meta em 30d` : "Ritmo linear de 30 dias";
+        document.getElementById("execProjecaoNovosTitulo").textContent =
+            `Projeção do mês — clientes novos (${projecao.escopo})`;
+        document.getElementById("execProjecaoNovos").textContent =
+            `${projNovos.toLocaleString("pt-BR")} un.`;
+        document.getElementById("execProjecaoNovosDetalhe").textContent =
+            `Realizado ${realizadoNovos.toLocaleString("pt-BR")} em ${info.diasDecorridos}/${info.diasMes} dias de ${mesAno} • média ${formatarMedia(mediaNovosDia)}/dia`;
+
+        document.getElementById("execProjecaoSaldoTitulo").textContent =
+            `Projeção do mês — saldo líquido (${projecao.escopo})`;
+        document.getElementById("execProjecaoSaldo").textContent =
+            `${projSaldo > 0 ? "+" : ""}${projSaldo.toLocaleString("pt-BR")} un.`;
+        const pctProjSaldoMeta = metaSaldo > 0 ? (projSaldo / metaSaldo) * 100 : null;
+        document.getElementById("execProjecaoSaldoDetalhe").textContent =
+            `Realizado ${realizadoSaldo > 0 ? "+" : ""}${realizadoSaldo.toLocaleString("pt-BR")} em ${info.diasDecorridos}/${info.diasMes} dias • média ${formatarMedia(mediaSaldoDia)}/dia` +
+            (pctProjSaldoMeta !== null ? ` • ${formatarPctBR(pctProjSaldoMeta)} da meta` : "");
 
         document.getElementById("execTaxaFiliacao").textContent =
             `${formatarPctBR(pctFiliacao)} / ${formatarPctBR(pctRefiliacao)}`;
@@ -1514,6 +1525,12 @@
         const fimComparativo = deslocarDia(dataReferencia, 1);
         const semanaAnterior = criarTotaisIndicadores();
         const semanaRecente = criarTotaisIndicadores();
+
+        // Projeção do mês: acumulado do mês de referência até o corte,
+        // respeitando aba/líder/setor/tipo/vendedor/crossfilter, mas ignorando
+        // a Data Inicial (senão filtrar "últimos 7 dias" quebraria a projeção).
+        const infoProjecao = infoProjecaoMes(tsFim);
+        const totaisProjecaoMes = criarTotaisIndicadores();
 
         const totais = criarTotaisIndicadores();
         let totalValor = 0;
@@ -1552,6 +1569,10 @@
                 somarIndicadores(semana, item._qtd, tipoNormalizado, isCancel);
             }
 
+            if (timestamp !== null && timestamp >= infoProjecao.inicioMes && timestamp <= infoProjecao.corte) {
+                somarIndicadores(totaisProjecaoMes, item._qtd, tipoNormalizado, isCancel);
+            }
+
             if (tsInicio !== null || tsFim !== null) {
                 if (timestamp === null) {
                     ignoradosSemData++;
@@ -1567,7 +1588,7 @@
 
             if (isCancel) {
                 const motivo = item._motivoCancel || "Motivo não informado";
-                const servico = item._servicoCancel || item._tipo || "Serviço não informado";
+                const servico = item._servicoCancel || "Serviço não informado";
                 const usuario = item._usuarioCancel || item._vendedor || "Usuário não informado";
                 porMotivoCancel[motivo] = (porMotivoCancel[motivo] || 0) + item._qtd;
                 porServicoCancel[servico] = (porServicoCancel[servico] || 0) + item._qtd;
@@ -1634,7 +1655,11 @@
                 : `${filtrados.length.toLocaleString("pt-BR")} linhas filtradas`;
 
         renderDiagnosticoCancelamentos(totais, porMotivoCancel, porServicoCancel, porUsuarioCancel);
-        renderResumoExecutivo(totais, diasComRegistro.size, porVendedor, semanaRecente, semanaAnterior, dataReferencia);
+        renderResumoExecutivo(totais, diasComRegistro.size, porVendedor, semanaRecente, semanaAnterior, dataReferencia, {
+            info: infoProjecao,
+            totais: totaisProjecaoMes,
+            escopo: rotuloEscopoProjecao(vendedor, lider, setor)
+        });
         renderComparativo(semanaRecente, semanaAnterior, dataReferencia);
         renderSaldoComparativo(porDiaSerie);
         renderBarras(porVendedor, "Movimentações");
