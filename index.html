@@ -29,7 +29,10 @@
             padding: 24px 16px 48px;
         }
 
-        .container { max-width: 1180px; margin: 0 auto; }
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
 
         .topbar {
             background: var(--surface);
@@ -44,8 +47,17 @@
             margin-bottom: 18px;
         }
 
-        .topbar h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
-        .topbar-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+        .topbar h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.4px;
+        }
+
+        .topbar-sub {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
 
         .topbar-acoes {
             display: flex;
@@ -115,7 +127,10 @@
             font-size: 13px;
         }
 
-        .btn-secundario:hover { border-color: var(--accent); color: #a7f3d0; }
+        .btn-secundario:hover {
+            border-color: var(--accent);
+            color: #a7f3d0;
+        }
 
         .filtros-wrapper {
             background: var(--surface);
@@ -160,7 +175,10 @@
             cursor: pointer;
         }
 
-        .btn-atalho:hover { border-color: var(--accent); color: #a7f3d0; }
+        .btn-atalho:hover {
+            border-color: var(--accent);
+            color: #a7f3d0;
+        }
 
         .barra-crossfilter {
             margin-top: 12px;
@@ -174,7 +192,11 @@
         }
 
         .barra-crossfilter[hidden] { display: none; }
-        .crossfilter-info { font-size: 13px; color: #a7f3d0; }
+
+        .crossfilter-info {
+            font-size: 13px;
+            color: #a7f3d0;
+        }
 
         .btn-crossfilter {
             background: rgba(16, 185, 129, 0.14);
@@ -189,8 +211,17 @@
 
         .btn-crossfilter:hover { background: rgba(16, 185, 129, 0.25); }
 
-        .campo { display: flex; flex-direction: column; gap: 6px; }
-        .campo label { font-size: 12px; color: var(--muted); font-weight: 600; }
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
 
         select, input[type="date"], input[type="number"] {
             background: var(--surface-2);
@@ -253,8 +284,17 @@
             margin-bottom: 8px;
         }
 
-        .kpi-valor { font-size: 28px; font-weight: 800; }
-        .kpi-sub { margin-top: 6px; font-size: 12px; color: var(--muted); }
+        .kpi-valor {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .kpi-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
         .valor-positivo { color: #a7f3d0; }
         .valor-negativo { color: #fda4af; }
 
@@ -345,8 +385,15 @@
             letter-spacing: 0.04em;
         }
 
-        .metrica-mini strong { font-size: 17px; color: #f8fafc; }
-        .metrica-sub { font-size: 12px; color: #94a3b8; }
+        .metrica-mini strong {
+            font-size: 17px;
+            color: #f8fafc;
+        }
+
+        .metrica-sub {
+            font-size: 12px;
+            color: #94a3b8;
+        }
 
         .diagnostico-cancelamentos {
             margin-bottom: 20px;
@@ -411,7 +458,12 @@
             gap: 9px;
         }
 
-        .item-ranking { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+        .item-ranking {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+        }
 
         .item-ranking-linha {
             display: flex;
@@ -427,7 +479,11 @@
             white-space: nowrap;
         }
 
-        .item-ranking-valor { color: #fda4af; font-weight: 700; white-space: nowrap; }
+        .item-ranking-valor {
+            color: #fda4af;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
         .barra-progresso {
             width: 100%;
@@ -473,8 +529,17 @@
         }
 
         .box-header h2 { margin: 0; }
-        .dica-clique { font-size: 11px; color: var(--muted); }
-        .box h2 { margin: 0 0 14px; font-size: 15px; color: #e2e8f0; }
+
+        .dica-clique {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .box h2 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
 
         .comparativo {
             margin-bottom: 20px;
@@ -491,6 +556,7 @@
         }
 
         .comparativo .tabela-wrap { margin: 14px 0 10px; }
+
         .comparativo table { font-variant-numeric: tabular-nums; }
 
         .comparativo th,
@@ -515,7 +581,10 @@
         .comparativo [data-tendencia="alta"] { color: #a7f3d0; }
         .comparativo [data-tendencia="queda"] { color: #fda4af; }
 
-        .tabela-wrap { overflow-x: auto; max-height: 360px; }
+        .tabela-wrap {
+            overflow-x: auto;
+            max-height: 360px;
+        }
 
         table {
             width: 100%;
@@ -1027,11 +1096,7 @@
 
             row._lider = formatarNomeExibicao(obterCampoPorChaves(row, ["lider", "supervisor", "gerente"]));
             row._setor = formatarNomeExibicao(obterCampoPorChaves(row, ["setor", "equipe", "unidade"]));
-            // Classificação efetiva filiação/refiliação: usa "Tipo de venda" e,
-            // quando ela está em branco, cai para a coluna "Prospeccao"
-            // (FILIAÇÃO/REFILIAÇÃO). Sem isso, tudo contava como filiação.
-            row._prospeccao = obterCampoPorChaves(row, ["prospeccao", "prospecção", "tipo prospeccao"]);
-            row._tipo = obterCampoPorChaves(row, ["tipo de venda", "tipo", "movimentacao"]) || row._prospeccao;
+            row._tipo = obterCampoPorChaves(row, ["tipo de venda", "tipo", "movimentacao"]);
             row._vendedor = formatarNomeExibicao(rawVendedor);
             row._motivoCancel = obterCampoPorChaves(row, ["motivo", "motivo cancelamento", "motivo do cancelamento", "observacao", "observacoes"]);
             row._servicoCancel = obterCampoPorChaves(row, ["tipo de servico", "servico", "plano", "produto", "tipo"]);
